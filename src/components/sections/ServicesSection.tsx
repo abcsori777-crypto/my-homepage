@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver'
 import Badge from '../ui/Badge'
@@ -74,20 +73,11 @@ export default function ServicesSection() {
               <p className="text-sm leading-relaxed text-neutral-500 mb-5">{service.description}</p>
 
               {/* 태그 */}
-              <div className="flex flex-wrap gap-2 mb-5">
+              <div className="flex flex-wrap gap-2">
                 {service.tags.map((tag) => (
                   <Badge key={tag} variant="primary">{tag}</Badge>
                 ))}
               </div>
-
-              {/* 링크 */}
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-1 text-sm font-semibold transition-colors"
-                style={{ color: 'var(--color-primary-500)' }}
-              >
-                자세히 알아보기 <ArrowRight size={16} />
-              </a>
             </motion.div>
           ))}
         </div>

@@ -39,16 +39,15 @@ export default function HeroSection() {
             </div>
 
             {/* 헤드라인 */}
-            <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight tracking-tight mb-6">
-              절세는 <span style={{ color: 'var(--color-accent-400)' }}>전략</span>입니다<br />
-              기업 세무,<br />제대로 맡기세요
+            <h1 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-white leading-tight tracking-tight mb-6">
+              돈은 벌면서, 세금은 왜<br />
+              <span style={{ color: 'var(--color-accent-400)' }}>전략 없이</span> 내고 계신가요?
             </h1>
 
             {/* 서브텍스트 */}
             <p className="text-lg lg:text-xl leading-relaxed mb-8" style={{ color: 'rgba(255,255,255,0.75)' }}>
-              15년 경력, 1,200개 이상 고객사를 관리해온<br className="hidden sm:block" />
-              성남 판교 전문 세무사가 직접 담당합니다.<br />
-              복잡한 세금 걱정, 이제 우리에게 맡기세요.
+              좋은 세무사는 신고를 합니다.<br />
+              <span style={{ color: 'var(--color-accent-400)', fontWeight: 600 }}>뛰어난 세무사는 이익을 지킵니다.</span>
             </p>
 
             {/* CTA 버튼 */}
@@ -84,50 +83,56 @@ export default function HeroSection() {
             </div>
           </motion.div>
 
-          {/* 우측 인포그래픽 */}
+          {/* 우측 사진 그리드 */}
           <motion.div
-            className="relative hidden lg:flex flex-col items-center gap-6"
+            className="relative hidden lg:grid grid-cols-2 gap-3"
             initial={{ opacity: 0, x: 32 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
           >
-            {/* 메인 카드 */}
-            <div className="w-full max-w-sm rounded-2xl p-8 backdrop-blur-sm" style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)' }}>
-              <div className="text-sm font-medium mb-6" style={{ color: 'rgba(255,255,255,0.6)' }}>2025년 누적 절세 실적</div>
-              <div className="text-5xl font-bold text-white mb-2">₩47억+</div>
-              <div className="text-sm" style={{ color: 'var(--color-accent-400)' }}>관리 고객사 1,200개사 합산</div>
-              <div className="mt-6 pt-6" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    { label: '세무 경력', value: '15년+' },
-                    { label: '재계약률', value: '98%' },
-                    { label: '평균 절세액', value: '340만원' },
-                    { label: '응답 시간', value: '24시간' },
-                  ].map((stat) => (
-                    <div key={stat.label}>
-                      <div className="text-xl font-bold text-white">{stat.value}</div>
-                      <div className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.5)' }}>{stat.label}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            {/* 사무실 전경 (큰 이미지) */}
+            <div className="col-span-2 rounded-2xl overflow-hidden h-52 relative" style={{ border: '1px solid rgba(255,255,255,0.1)' }}>
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+                alt="세무사 사무실 전경"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(26,39,68,0.6), transparent)' }} />
+              <div className="absolute bottom-4 left-4 text-white text-sm font-medium">홍길동 세무사 사무소</div>
             </div>
 
-            {/* 플로팅 카드 */}
-            <motion.div
-              className="absolute -bottom-4 -right-4 rounded-xl px-5 py-3 shadow-xl"
-              style={{ background: 'var(--color-accent-500)' }}
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <div className="flex items-center gap-2">
-                <TrendingUp size={18} style={{ color: 'var(--color-primary-900)' }} />
-                <div>
-                  <div className="text-xs font-medium" style={{ color: 'var(--color-primary-800)' }}>이번 달 절세 성공</div>
-                  <div className="text-lg font-bold" style={{ color: 'var(--color-primary-900)' }}>₩2.4억</div>
+            {/* 세무사 작업 사진 */}
+            <div className="rounded-2xl overflow-hidden h-40" style={{ border: '1px solid rgba(255,255,255,0.1)' }}>
+              <img
+                src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80"
+                alt="세무사 업무 모습"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* 상담 장면 */}
+            <div className="rounded-2xl overflow-hidden h-40 relative" style={{ border: '1px solid rgba(255,255,255,0.1)' }}>
+              <img
+                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&q=80"
+                alt="세무 상담 장면"
+                className="w-full h-full object-cover"
+              />
+              {/* 플로팅 절세 카드 */}
+              <motion.div
+                className="absolute bottom-3 right-3 rounded-xl px-4 py-2 shadow-xl"
+                style={{ background: 'var(--color-accent-500)' }}
+                animate={{ y: [0, -5, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <div className="flex items-center gap-1.5">
+                  <TrendingUp size={15} style={{ color: 'var(--color-primary-900)' }} />
+                  <div>
+                    <div className="text-xs font-medium leading-none" style={{ color: 'var(--color-primary-800)' }}>이번 달 절세</div>
+                    <div className="text-base font-bold" style={{ color: 'var(--color-primary-900)' }}>₩2.4억</div>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
