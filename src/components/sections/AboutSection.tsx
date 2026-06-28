@@ -107,7 +107,7 @@ export default function AboutSection() {
 
             {/* 대표 메시지 */}
             <blockquote
-              className="rounded-xl p-6 italic text-base leading-relaxed"
+              className="rounded-xl p-6 italic text-base leading-relaxed mb-8"
               style={{ background: 'var(--color-primary-50)', borderLeft: '3px solid var(--color-primary-500)', color: 'var(--color-primary-800)' }}
             >
               "세금은 피할 수 없지만, 줄일 수는 있습니다. 고객분들의 소중한 이익을 지키는 일에 15년을 바쳐왔습니다. 작은 신뢰에서 시작해 긴 인연으로 이어지는 세무사가 되겠습니다."
@@ -115,6 +115,28 @@ export default function AboutSection() {
                 — 홍길동 세무사
               </footer>
             </blockquote>
+
+            {/* 언론 노출 */}
+            <div>
+              <div className="text-xs font-medium tracking-widest mb-3" style={{ color: 'var(--color-neutral-400)' }}>
+                언론·방송 출연
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {['조선일보', 'KBS', '매일경제', '연합뉴스TV', '머니투데이'].map((media) => (
+                  <span
+                    key={media}
+                    className="px-4 py-1.5 rounded-full text-sm font-semibold border"
+                    style={{
+                      borderColor: 'var(--color-neutral-300)',
+                      color: 'var(--color-neutral-500)',
+                      opacity: 0.7,
+                    }}
+                  >
+                    {media}
+                  </span>
+                ))}
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

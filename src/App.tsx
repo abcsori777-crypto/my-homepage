@@ -11,6 +11,7 @@ import PricingSection from './components/sections/PricingSection'
 import AboutSection from './components/sections/AboutSection'
 import FAQSection from './components/sections/FAQSection'
 import ContactSection from './components/sections/ContactSection'
+import CtaSection from './components/sections/CtaSection'
 import FloatingCTA from './components/ui/FloatingCTA'
 import ScrollToTop from './components/ui/ScrollToTop'
 
@@ -28,6 +29,7 @@ function App() {
         <PricingSection />
         <AboutSection />
         <FAQSection />
+        <CtaSection />
         <ContactSection />
       </main>
       <Footer />
