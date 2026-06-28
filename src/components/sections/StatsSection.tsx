@@ -2,10 +2,10 @@ import { useIntersectionObserver } from '../../hooks/useIntersectionObserver'
 import AnimatedNumber from '../ui/AnimatedNumber'
 
 const stats = [
-  { value: 15, suffix: '년+', label: '세무 경력' },
-  { value: 1200, suffix: '+', label: '관리 고객사' },
-  { value: 47, suffix: '억+', label: '누적 절세액' },
-  { value: 98, suffix: '%', label: '고객 재계약률' },
+  { value: 12, suffix: '년+', label: '변호사 경력' },
+  { value: 2500, suffix: '+', label: '누적 상담 건수' },
+  { value: 94, suffix: '%', label: '승소율' },
+  { value: 800, suffix: '+', label: '수임 사건' },
 ]
 
 export default function StatsSection() {

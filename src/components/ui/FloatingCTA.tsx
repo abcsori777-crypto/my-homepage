@@ -13,21 +13,21 @@ export default function FloatingCTA() {
     >
       <div className="flex" style={{ background: 'var(--bg-hero)' }}>
         <a
-          href="tel:031-000-0000"
+          href="tel:02-555-0000"
           className="flex-1 flex items-center justify-center gap-2 py-4 text-white font-semibold text-base border-r border-white/20"
         >
           <Phone size={20} />
           전화 상담
         </a>
         <a
-          href="https://pf.kakao.com/"
+          href="https://open.kakao.com/"
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 flex items-center justify-center gap-2 py-4 font-semibold text-base"
           style={{ color: '#111827', background: '#FEE500' }}
         >
           <MessageCircle size={20} />
-          카카오 채팅
+          카카오 상담
         </a>
       </div>
     </div>

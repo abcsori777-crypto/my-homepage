@@ -28,10 +28,10 @@ export default function IndustrySection() {
             INDUSTRY
           </div>
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 tracking-tight mb-4">
-            업종별 맞춤 세무 서비스
+            사건 유형별<br />법률 대응 전략
           </h2>
           <p className="text-lg text-neutral-500">
-            내 업종을 이해하는 세무사가 달라도 정말 다릅니다.
+            사건을 이해하는 변호사가 달라도 정말 다릅니다.
           </p>
         </motion.div>
 
@@ -66,7 +66,7 @@ export default function IndustrySection() {
             {/* 좌: 세무 이슈 */}
             <div className="bg-white rounded-2xl p-8" style={{ boxShadow: 'var(--shadow-md)' }}>
               <h3 className="text-xl font-bold text-neutral-800 mb-6">
-                {active.label} 주요 세무 이슈
+                {active.label} 주요 법률 쟁점
               </h3>
               <ul className="space-y-4">
                 {active.issues.map((issue) => (
@@ -88,12 +88,12 @@ export default function IndustrySection() {
                 <div className="flex items-center gap-2 mb-3">
                   <TrendingUp size={20} style={{ color: 'var(--color-accent-400)' }} />
                   <span className="text-sm font-medium" style={{ color: 'rgba(255,255,255,0.65)' }}>
-                    {active.label} 평균 절세액
+                    {active.label} 평균 결과
                   </span>
                 </div>
                 <div className="text-4xl font-bold mb-2">{active.savings}</div>
                 <div className="text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>
-                  연간 기준 / 실제 고객 데이터 기반
+                  실제 수임 사건 데이터 기반
                 </div>
               </div>
 

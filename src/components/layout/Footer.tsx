@@ -8,10 +8,10 @@ export default function Footer() {
           {/* 로고 & 소개 */}
           <div>
             <div className="text-xl font-bold mb-3">
-              <span className="text-accent-400">홍길동</span> 세무사
+              <span className="text-accent-400">김도현</span> 변호사
             </div>
             <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.5)' }}>
-              15년 경력의 전문 세무사가 직접 담당합니다. 법인 기장부터 세무 조사 대리까지 믿고 맡기세요.
+              前 검사 출신 12년 경력 변호사가 직접 담당합니다. 이혼·형사·상속·민사·기업법무까지, 억울함을 법으로 해결합니다.
             </p>
           </div>
 
@@ -21,7 +21,7 @@ export default function Footer() {
               주요 서비스
             </h4>
             <ul className="space-y-2">
-              {['기장 대리', '세무 신고', '절세 컨설팅', '세무 조사 대리', '급여 / 4대보험', '창업 / 법인 설립'].map((item) => (
+              {['이혼 · 가사소송', '형사 사건', '상속 · 유언', '민사 소송', '기업 법무', '부동산 · 임대차'].map((item) => (
                 <li key={item}>
                   <a
                     href="#services"
@@ -43,18 +43,18 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.5)' }}>
                 <MapPin size={16} className="mt-0.5 shrink-0" />
-                경기도 성남시 분당구 판교로 000<br />○○빌딩 N층
+                서울 강남구 테헤란로 123<br />도현빌딩 7층 (강남역 2번 출구)
               </li>
               <li>
-                <a href="tel:031-000-0000" className="flex items-center gap-2 text-sm hover:text-accent-400 transition-colors" style={{ color: 'rgba(255,255,255,0.5)' }}>
+                <a href="tel:02-555-0000" className="flex items-center gap-2 text-sm hover:text-accent-400 transition-colors" style={{ color: 'rgba(255,255,255,0.5)' }}>
                   <Phone size={16} />
-                  031-000-0000
+                  02-555-0000
                 </a>
               </li>
               <li>
-                <a href="mailto:tax@example.com" className="flex items-center gap-2 text-sm hover:text-accent-400 transition-colors" style={{ color: 'rgba(255,255,255,0.5)' }}>
+                <a href="mailto:law@dohyunlaw.com" className="flex items-center gap-2 text-sm hover:text-accent-400 transition-colors" style={{ color: 'rgba(255,255,255,0.5)' }}>
                   <Mail size={16} />
-                  tax@example.com
+                  law@dohyunlaw.com
                 </a>
               </li>
             </ul>
@@ -86,13 +86,13 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-xs" style={{ color: 'rgba(255,255,255,0.35)' }}>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span>홍길동 세무사 사무소</span>
-              <span>사업자등록번호: 000-00-00000</span>
-              <span>세무사 등록번호: 제 00000호</span>
+              <span>법무법인 도현</span>
+              <span>사업자등록번호: 123-45-67890</span>
+              <span>변호사 등록번호: 제 38521호</span>
             </div>
             <div className="flex items-center gap-4">
               <a href="/privacy" className="hover:text-accent-400 transition-colors">개인정보처리방침</a>
-              <span>© 2025 홍길동 세무사 사무소. All rights reserved.</span>
+              <span>© 2025 법무법인 도현. All rights reserved.</span>
             </div>
           </div>
         </div>

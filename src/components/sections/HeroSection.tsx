@@ -1,4 +1,4 @@
-import { CheckCircle, ArrowRight, TrendingUp } from 'lucide-react'
+import { CheckCircle, ArrowRight, Shield } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 export default function HeroSection() {
@@ -35,45 +35,47 @@ export default function HeroSection() {
           >
             {/* 지역 배지 */}
             <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-white/30 text-white/80 text-sm font-medium mb-6">
-              📍 성남 판교 · 분당 세무 전문
+              📍 서울 강남 · 전국 대응 가능
             </div>
 
             {/* 헤드라인 */}
             <h1 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-white leading-tight tracking-tight mb-6">
-              돈은 벌면서, 세금은 왜<br />
-              <span style={{ color: 'var(--color-accent-400)' }}>전략 없이</span> 내고 계신가요?
+              법적 위기, 혼자<br />
+              <span style={{ color: 'var(--color-accent-400)' }}>감당하지 않아도</span> 됩니다
             </h1>
 
             {/* 서브텍스트 */}
             <p className="text-lg lg:text-xl leading-relaxed mb-8" style={{ color: 'rgba(255,255,255,0.75)' }}>
-              좋은 세무사는 신고를 합니다.<br />
-              <span style={{ color: 'var(--color-accent-400)', fontWeight: 600 }}>뛰어난 세무사는 이익을 지킵니다.</span>
+              前 검사 출신 12년 경력.<br />
+              <span style={{ color: 'var(--color-accent-400)', fontWeight: 600 }}>승소율 94%, 상담 2,500건+. 첫 상담 무료.</span>
             </p>
 
             {/* CTA 버튼 */}
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
               <a
-                href="#contact"
+                href="tel:02-555-0000"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-200 hover:scale-105"
                 style={{ background: 'var(--color-accent-500)', color: 'var(--color-primary-900)' }}
               >
-                지금 절세 가능 금액 알아보기
+                지금 바로 전화 상담
                 <ArrowRight size={20} />
               </a>
               <a
-                href="#services"
+                href="https://open.kakao.com/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg font-semibold text-lg border-2 border-white/40 text-white hover:bg-white/10 transition-all duration-200"
               >
-                서비스 둘러보기
+                카카오 무료 상담
               </a>
             </div>
 
             {/* 마이크로 카피 */}
             <div className="flex flex-wrap gap-5">
               {[
+                '첫 상담 무료',
                 '24시간 내 회신 보장',
-                '초기 상담 수수료 없음',
-                '의무 계약 없음',
+                '전국 법원 대응',
               ].map((text) => (
                 <div key={text} className="flex items-center gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.65)' }}>
                   <CheckCircle size={16} style={{ color: 'var(--color-accent-400)' }} />
@@ -83,41 +85,41 @@ export default function HeroSection() {
             </div>
           </motion.div>
 
-          {/* 우측 사진 그리드 */}
+          {/* 우측 이미지 그리드 */}
           <motion.div
             className="relative hidden lg:grid grid-cols-2 gap-3"
             initial={{ opacity: 0, x: 32 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
           >
-            {/* 사무실 전경 (큰 이미지) */}
+            {/* 법률 사무소 전경 */}
             <div className="col-span-2 rounded-2xl overflow-hidden h-52 relative" style={{ border: '1px solid rgba(255,255,255,0.1)' }}>
               <img
-                src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
-                alt="세무사 사무실 전경"
+                src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80"
+                alt="법률사무소 전경"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(26,39,68,0.6), transparent)' }} />
-              <div className="absolute bottom-4 left-4 text-white text-sm font-medium">홍길동 세무사 사무소</div>
+              <div className="absolute bottom-4 left-4 text-white text-sm font-medium">법무법인 도현</div>
             </div>
 
-            {/* 세무사 작업 사진 */}
+            {/* 변호사 업무 사진 */}
             <div className="rounded-2xl overflow-hidden h-40" style={{ border: '1px solid rgba(255,255,255,0.1)' }}>
               <img
-                src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80"
-                alt="세무사 업무 모습"
+                src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=80"
+                alt="변호사 업무 모습"
                 className="w-full h-full object-cover"
               />
             </div>
 
-            {/* 상담 장면 */}
+            {/* 법정 장면 */}
             <div className="rounded-2xl overflow-hidden h-40 relative" style={{ border: '1px solid rgba(255,255,255,0.1)' }}>
               <img
-                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&q=80"
-                alt="세무 상담 장면"
+                src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&q=80"
+                alt="법률 상담 장면"
                 className="w-full h-full object-cover"
               />
-              {/* 플로팅 절세 카드 */}
+              {/* 플로팅 승소율 카드 */}
               <motion.div
                 className="absolute bottom-3 right-3 rounded-xl px-4 py-2 shadow-xl"
                 style={{ background: 'var(--color-accent-500)' }}
@@ -125,10 +127,10 @@ export default function HeroSection() {
                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
               >
                 <div className="flex items-center gap-1.5">
-                  <TrendingUp size={15} style={{ color: 'var(--color-primary-900)' }} />
+                  <Shield size={15} style={{ color: 'var(--color-primary-900)' }} />
                   <div>
-                    <div className="text-xs font-medium leading-none" style={{ color: 'var(--color-primary-800)' }}>이번 달 절세</div>
-                    <div className="text-base font-bold" style={{ color: 'var(--color-primary-900)' }}>₩2.4억</div>
+                    <div className="text-xs font-medium leading-none" style={{ color: 'var(--color-primary-800)' }}>승소율</div>
+                    <div className="text-base font-bold" style={{ color: 'var(--color-primary-900)' }}>94%</div>
                   </div>
                 </div>
               </motion.div>

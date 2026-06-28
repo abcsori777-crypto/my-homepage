@@ -26,10 +26,10 @@ export default function ServicesSection() {
               SERVICES
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 tracking-tight mb-4">
-              어떤 세금 문제든<br />함께 해결합니다
+              어떤 법률 문제든<br />끝까지 함께합니다
             </h2>
             <p className="text-lg text-neutral-500 max-w-xl mx-auto">
-              개인사업자부터 중소법인까지, 각 상황에 맞는 최적의 세무 서비스를 제공합니다.
+              이혼부터 형사·상속·기업법무까지, 前 검사 출신 변호사의 날카로운 시각으로 해결합니다.
             </p>
           </motion.div>
         </div>
