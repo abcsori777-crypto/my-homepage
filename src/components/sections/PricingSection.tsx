@@ -24,10 +24,10 @@ export default function PricingSection() {
             PRICING
           </div>
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 tracking-tight mb-4">
-            투명한 수임 비용
+            합리적이고 투명한 요금제
           </h2>
           <p className="text-lg text-neutral-500">
-            숨겨진 비용 없이 상담 후 명확한 견적을 서면으로 제공합니다.
+            숨겨진 비용 없이 처음부터 명확하게 안내해드립니다.
           </p>
         </motion.div>
 
@@ -120,7 +120,7 @@ export default function PricingSection() {
         </div>
 
         <p className="text-center text-sm text-neutral-400 mt-8">
-          * 실제 수임 비용은 사건 종류·난이도·소송 규모에 따라 달라집니다. 정확한 견적은 무료 상담 후 서면으로 제공됩니다.
+          * 실제 요금은 매출 규모·업종·거래 건수에 따라 달라질 수 있습니다. 정확한 견적은 무료 상담 후 안내드립니다.
         </p>
       </div>
     </section>

@@ -3,9 +3,9 @@ import { Menu, X, Phone } from 'lucide-react'
 import { useScrollPosition } from '../../hooks/useScrollPosition'
 
 const navLinks = [
-  { label: '변호사 소개', href: '#about' },
+  { label: '세무사 소개', href: '#about' },
   { label: '서비스', href: '#services' },
-  { label: '수임 비용', href: '#pricing' },
+  { label: '요금 안내', href: '#pricing' },
   { label: '상담 신청', href: '#contact' },
 ]
 
@@ -31,7 +31,7 @@ export default function Header() {
                 scrolled ? 'text-primary-800' : 'text-white'
               }`}
             >
-              <span className="text-accent-500">김도현</span> 변호사
+              <span className="text-accent-500">홍길동</span> 세무사
             </div>
           </a>
 
@@ -55,13 +55,13 @@ export default function Header() {
           {/* 데스크탑 우측 */}
           <div className="hidden lg:flex items-center gap-4">
             <a
-              href="tel:02-555-0000"
+              href="tel:031-000-0000"
               className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
                 scrolled ? 'text-primary-600' : 'text-white/80 hover:text-white'
               }`}
             >
               <Phone size={15} />
-              02-555-0000
+              031-000-0000
             </a>
             <a
               href="#contact"
@@ -74,7 +74,7 @@ export default function Header() {
           {/* 모바일 우측 */}
           <div className="flex lg:hidden items-center gap-3">
             <a
-              href="tel:02-555-0000"
+              href="tel:031-000-0000"
               className={`p-2 transition-colors ${scrolled ? 'text-primary-600' : 'text-white'}`}
               aria-label="전화 상담"
             >
@@ -112,7 +112,7 @@ export default function Header() {
           ))}
           <div className="px-6 py-6 flex gap-3">
             <a
-              href="tel:02-555-0000"
+              href="tel:031-000-0000"
               className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg border border-white/30 text-white font-semibold"
             >
               <Phone size={18} />

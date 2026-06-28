@@ -52,7 +52,7 @@ export default function TestimonialsSection() {
             실제 고객의 목소리
           </h2>
           <p className="text-lg text-neutral-500">
-            2,500건 이상의 상담 의뢰인이 선택한 이유를 직접 들어보세요.
+            1,200개 이상의 고객사가 선택한 이유를 직접 들어보세요.
           </p>
         </motion.div>
 

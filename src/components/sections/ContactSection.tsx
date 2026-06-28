@@ -9,7 +9,7 @@ import { useIntersectionObserver } from '../../hooks/useIntersectionObserver'
 const schema = z.object({
   name: z.string().min(2, '이름을 2자 이상 입력해주세요'),
   phone: z.string().regex(/^01[016789][0-9]{7,8}$/, '올바른 연락처를 입력해주세요 (예: 01012345678)'),
-  caseType: z.string().min(1, '사건 유형을 선택해주세요'),
+  industry: z.string().min(1, '업종을 선택해주세요'),
   message: z.string().optional(),
   privacy: z.literal(true, { error: '개인정보 처리에 동의해주세요' }),
 })
@@ -63,7 +63,7 @@ export default function ContactSection() {
             지금 바로 무료 상담을 신청하세요
           </h2>
           <p className="text-lg" style={{ color: 'rgba(255,255,255,0.65)' }}>
-            24시간 내 김도현 변호사가 직접 연락드립니다.
+            24시간 내 담당 세무사가 직접 연락드립니다.
           </p>
         </motion.div>
 
@@ -82,19 +82,12 @@ export default function ContactSection() {
                 <h3 className="text-2xl font-bold text-neutral-800 mb-3">상담 신청 완료!</h3>
                 <p className="text-neutral-500 leading-relaxed">
                   소중한 문의 감사드립니다.<br />
-                  <strong>24시간 이내</strong>에 김도현 변호사가 직접 연락드리겠습니다.
+                  <strong>24시간 이내</strong>에 담당 세무사가 직접 연락드리겠습니다.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-                {/* 응답 시간 배지 */}
-                <div className="flex items-center gap-2 p-3 rounded-lg mb-2"
-                  style={{ background: 'var(--color-accent-50)', border: '1px solid var(--color-accent-100)' }}>
-                  <Clock size={15} style={{ color: 'var(--color-accent-600)' }} />
-                  <span className="text-sm font-medium" style={{ color: 'var(--color-accent-700)' }}>평균 응답 시간 2시간 이내</span>
-                </div>
-
-                <h3 className="text-xl font-bold text-neutral-800">무료 법률 상담 신청</h3>
+                <h3 className="text-xl font-bold text-neutral-800 mb-6">무료 상담 신청</h3>
 
                 {/* 이름 */}
                 <div>
@@ -136,40 +129,41 @@ export default function ContactSection() {
                   {errors.phone && <p className="mt-1 text-xs" style={{ color: 'var(--color-error)' }}>{errors.phone.message}</p>}
                 </div>
 
-                {/* 사건 유형 */}
+                {/* 업종 */}
                 <div>
                   <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-                    사건 유형 <span style={{ color: 'var(--color-error)' }}>*</span>
+                    업종 <span style={{ color: 'var(--color-error)' }}>*</span>
                   </label>
                   <select
-                    {...register('caseType')}
+                    {...register('industry')}
                     className="w-full px-4 py-3 rounded-lg border text-neutral-800 focus:outline-none transition-colors appearance-none"
                     style={{
-                      borderColor: errors.caseType ? 'var(--color-error)' : 'rgba(0,0,0,0.12)',
+                      borderColor: errors.industry ? 'var(--color-error)' : 'rgba(0,0,0,0.12)',
                       background: '#fafafa',
                     }}
                   >
-                    <option value="">사건 유형을 선택해주세요</option>
-                    <option>이혼 · 재산분할 · 양육권</option>
-                    <option>형사 · 고소 · 고발</option>
-                    <option>상속 · 유류분</option>
-                    <option>민사 · 손해배상</option>
-                    <option>부동산 · 임대차 · 전세사기</option>
-                    <option>기업 법무 · 계약 분쟁</option>
+                    <option value="">업종을 선택해주세요</option>
+                    <option>음식점 / 카페</option>
+                    <option>IT / 스타트업</option>
+                    <option>부동산 / 임대</option>
+                    <option>병원 / 의원</option>
+                    <option>도소매 / 유통</option>
+                    <option>제조업</option>
+                    <option>프리랜서</option>
                     <option>기타</option>
                   </select>
-                  {errors.caseType && <p className="mt-1 text-xs" style={{ color: 'var(--color-error)' }}>{errors.caseType.message}</p>}
+                  {errors.industry && <p className="mt-1 text-xs" style={{ color: 'var(--color-error)' }}>{errors.industry.message}</p>}
                 </div>
 
-                {/* 내용 */}
+                {/* 문의 내용 */}
                 <div>
                   <label className="block text-sm font-medium text-neutral-700 mb-1.5">
-                    사건 내용 <span className="text-neutral-400">(선택)</span>
+                    문의 내용 <span className="text-neutral-400">(선택)</span>
                   </label>
                   <textarea
                     {...register('message')}
                     rows={3}
-                    placeholder="어떤 법률 문제로 고민 중이신가요? 간략히 적어주세요. 비밀이 보장됩니다."
+                    placeholder="궁금하신 점이나 세무 상황을 간략히 적어주시면 더 정확한 상담이 가능합니다."
                     className="w-full px-4 py-3 rounded-lg border text-neutral-800 placeholder-neutral-400 focus:outline-none transition-colors resize-none"
                     style={{ borderColor: 'rgba(0,0,0,0.12)', background: '#fafafa', fontSize: 14 }}
                     onFocus={(e) => { e.target.style.borderColor = 'var(--color-primary-500)'; e.target.style.background = '#fff' }}
@@ -186,7 +180,7 @@ export default function ContactSection() {
                       className="mt-0.5 w-4 h-4 rounded accent-primary-500"
                     />
                     <span className="text-sm text-neutral-600">
-                      <a href="/privacy" className="underline hover:text-primary-600" rel="noopener noreferrer">개인정보처리방침</a>에 동의합니다. 수집된 정보는 법률 상담 목적으로만 사용됩니다.
+                      <a href="/privacy" className="underline hover:text-primary-600" rel="noopener noreferrer">개인정보처리방침</a>에 동의합니다. 수집된 정보는 상담 목적으로만 사용됩니다.
                     </span>
                   </label>
                   {errors.privacy && <p className="mt-1 text-xs" style={{ color: 'var(--color-error)' }}>{errors.privacy.message}</p>}
@@ -198,9 +192,9 @@ export default function ContactSection() {
                   className="w-full py-4 rounded-xl font-bold text-lg transition-all duration-200 disabled:opacity-60"
                   style={{ background: 'var(--color-accent-500)', color: 'var(--color-primary-900)' }}
                 >
-                  {isSubmitting ? '전송 중...' : '무료 상담 신청하기'}
+                  {isSubmitting ? '전송 중...' : '상담 신청하기'}
                 </button>
-                <p className="text-center text-xs text-neutral-400">비밀 보장 · 의무 계약 없음 · 24시간 내 회신</p>
+                <p className="text-center text-xs text-neutral-400">보통 24시간 이내 회신 드립니다</p>
               </form>
             )}
           </motion.div>
@@ -212,43 +206,26 @@ export default function ContactSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="flex flex-col gap-6"
           >
-            {/* 신청해야 하는 이유 */}
-            <div className="rounded-xl p-6" style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)' }}>
-              <h4 className="text-white font-semibold mb-4">지금 상담해야 하는 이유</h4>
-              <ul className="space-y-3">
-                {[
-                  '증거는 시간이 지날수록 사라집니다',
-                  '상대방이 먼저 변호사를 선임하면 불리해집니다',
-                  '첫 상담은 완전 무료, 의무 계약 없습니다',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                    <span style={{ color: 'var(--color-accent-400)', marginTop: 2 }}>✓</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
             {[
               {
                 icon: Phone,
                 title: '전화 상담',
-                content: '02-555-0000',
+                content: '031-000-0000',
                 sub: '평일 09:00 — 18:00',
-                href: 'tel:02-555-0000',
+                href: 'tel:031-000-0000',
               },
               {
                 icon: Mail,
                 title: '이메일 문의',
-                content: 'law@dohyunlaw.com',
+                content: 'tax@example.com',
                 sub: '24시간 접수, 1영업일 내 회신',
-                href: 'mailto:law@dohyunlaw.com',
+                href: 'mailto:tax@example.com',
               },
               {
                 icon: MapPin,
                 title: '사무소 위치',
-                content: '서울 강남구 테헤란로 123',
-                sub: '도현빌딩 7층 (강남역 2번 출구 도보 5분)',
+                content: '경기도 성남시 분당구 판교로 000',
+                sub: '○○빌딩 N층 (판교역 도보 5분)',
               },
               {
                 icon: Clock,
@@ -280,14 +257,14 @@ export default function ContactSection() {
 
             {/* 카카오 채널 버튼 */}
             <a
-              href="https://open.kakao.com/"
+              href="https://pf.kakao.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-3 py-4 rounded-xl font-bold text-lg transition-all hover:opacity-90"
               style={{ background: '#FEE500', color: '#111827' }}
             >
               <MessageCircle size={22} />
-              카카오로 무료 상담 시작하기
+              카카오 채널로 채팅 상담
             </a>
           </motion.div>
         </div>
