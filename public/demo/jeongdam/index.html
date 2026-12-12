@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>정담 법률사무소 | 사람을 먼저 듣는 법률 파트너</title>
+<meta name="description" content="정담 법률사무소는 세금·조세, 민사, 형사, 가사, 부동산, 기업자문 등 전 분야에서 대표변호사가 직접 사건을 책임지고 수행합니다." />
+<meta property="og:title" content="정담 법률사무소 | 사람을 먼저 듣는 법률 파트너" />
+<meta property="og:description" content="정답을 말하기 전에, 당신의 이야기를 끝까지 듣겠습니다." />
+<meta property="og:image" content="hero.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root{
+    --ink:#0A0A0A; --ink-2:#1A1A1A; --gray-1:#4A4A4A; --gray-2:#6B6B6B; --gray-3:#9A9A9A; --gray-4:#C8C8C8;
+    --line:#E0E0E0; --bg-2:#F2F2F2; --white:#FFFFFF; --ph:#FFF1C2;
+    --serif:'Noto Serif KR',serif; --sans:'Pretendard','Noto Sans KR',sans-serif;
+    --max:1320px; --nav-h:76px;
+    --section-pad:120px; --title:40px; --hero:54px;
+  }
+  @media (max-width:1199px){ :root{ --hero:46px; } }
+  @media (max-width:767px){ :root{ --section-pad:60px; --title:30px; --hero:32px; } }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--white);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+  a{color:var(--ink);text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gray-2);outline-offset:3px}
+  img{display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  .serif{font-family:var(--serif);font-weight:700}
+  .eyebrow{font-size:13px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gray-1)}
+  mark.ph{background:var(--ph);color:inherit;padding:0 3px}
+
+  /* Header */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav-h);display:flex;align-items:center;background:transparent;transition:background .3s ease}
+  .nav.solid{background:rgba(10,10,10,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .nav .wrap{width:100%;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--white)}
+  .brand-mark{width:40px;height:40px;border:1.5px solid var(--white);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:20px;color:var(--white)}
+  .brand-txt{display:flex;flex-direction:column;gap:2px}
+  .brand-name{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.1;letter-spacing:.02em;color:var(--white)}
+  .brand-sub{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  .menu{display:flex;gap:44px}
+  .menu a{color:var(--white);font-size:16px;font-weight:500;letter-spacing:.01em;padding:6px 0;background-image:linear-gradient(#fff,#fff);background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s ease}
+  .menu a:hover{background-size:100% 1px}
+  .burger{display:none;background:none;border:0;padding:10px;cursor:pointer;width:44px;height:44px;flex-direction:column;gap:6px;justify-content:center;align-items:center}
+  .burger span{display:block;width:24px;height:1.5px;background:var(--white)}
+  .mobile-menu{display:none;position:absolute;top:var(--nav-h);left:0;right:0;background:var(--ink);padding:8px 32px 24px;flex-direction:column}
+  .mobile-menu a{color:var(--white);font-size:16px;font-weight:500;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  @media (max-width:767px){
+    .menu{display:none}
+    .burger{display:flex}
+    .nav.open .mobile-menu{display:flex}
+  }
+
+  /* Hero */
+  .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:var(--ink-2)}
+  .hero-par{position:absolute;left:0;right:0;top:0;height:118%;will-change:transform}
+  .hero-zoom{position:absolute;inset:0}
+  .hero-zoom img{width:100%;height:100%;object-fit:cover}
+  .hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.45) 0%,rgba(10,10,10,.6) 45%,rgba(10,10,10,.88) 100%)}
+  .hero-content{position:absolute;left:0;right:0;bottom:0;padding-bottom:120px;pointer-events:none;will-change:opacity,transform}
+  .hero-content .wrap{display:flex;flex-direction:column;gap:32px;pointer-events:auto}
+  .hero-kicker{display:flex;align-items:center;gap:16px}
+  .hero-line{display:block;width:56px;height:1px;background:var(--white);transform-origin:left center}
+  .hero-kicker span:last-child{font-size:13px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--white)}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:var(--hero);line-height:1.4;letter-spacing:-.01em;color:var(--white);text-shadow:0 2px 24px rgba(0,0,0,.35)}
+  .mask{display:block;overflow:hidden;padding-bottom:.06em}
+  .mask > span{display:block}
+  .ul-word{position:relative;display:inline-block}
+  .ul-word i{position:absolute;left:0;right:0;bottom:.04em;height:2px;background:var(--white);transform-origin:left center}
+  .hero-sub{display:flex;flex-direction:column;gap:28px;align-items:flex-start}
+  .hero-sub p{font-size:19px;line-height:1.7;color:rgba(255,255,255,.92)}
+  .btn-outline{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--white);color:var(--white);padding:18px 40px;font-size:16px;font-weight:500;letter-spacing:.06em;transition:background .3s ease,color .3s ease}
+  .btn-outline:hover{background:var(--white);color:var(--ink)}
+  .cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+  .cue small{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  .cue-track{position:relative;display:block;width:1px;height:48px;background:rgba(255,255,255,.25);overflow:hidden}
+  .cue-track span{position:absolute;left:0;top:0;width:1px;height:50%;background:var(--white);animation:jd-cue 1.8s cubic-bezier(.77,0,.18,1) infinite}
+  @media (max-width:767px){ .hero-content{padding-bottom:132px} }
+
+  /* About — 45/55 per design */
+  .about{scroll-margin-top:var(--nav-h);padding:var(--section-pad) 0;background:var(--white)}
+  .about .wrap{display:grid;grid-template-columns:45fr 55fr;gap:96px;align-items:center}
+  .about-photo{aspect-ratio:4/5;width:100%;background:var(--bg-2);overflow:hidden}
+  .about-photo img{width:100%;height:100%;object-fit:cover}
+  .about-text{display:flex;flex-direction:column;gap:28px}
+  .about-text h2{font-family:var(--serif);font-weight:700;font-size:var(--title);line-height:1.35;color:var(--ink);text-wrap:pretty}
+  .creds{font-size:19px;font-weight:500;line-height:1.6;color:var(--ink-2)}
+  .rule{width:40px;height:1px;background:var(--ink)}
+  .steps{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+  .steps > div{display:grid;grid-template-columns:48px 1fr;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+  .steps b{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--ink)}
+  .steps span{font-size:19px;font-weight:500;line-height:1.5;color:var(--ink)}
+  .steps p{margin-top:16px;font-size:15px;line-height:1.7;color:var(--gray-1)}
+  .about-body{font-size:17px;line-height:1.85;color:var(--gray-1);text-wrap:pretty}
+  .link-more{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:var(--ink);padding:6px 0;width:fit-content;background-image:linear-gradient(var(--ink),var(--ink));background-size:100% 1px;background-repeat:no-repeat;background-position:0 100%;transition:gap .3s ease}
+  .link-more:hover{gap:14px}
+  @media (max-width:1199px){ .about .wrap{grid-template-columns:1fr;gap:48px} }
+
+  /* Services */
+  .services{scroll-margin-top:var(--nav-h);padding:var(--section-pad) 0;background:var(--bg-2)}
+  .services .wrap{display:flex;flex-direction:column;gap:56px}
+  .svc-head{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
+  .svc-head > div{display:flex;flex-direction:column;gap:24px;max-width:620px}
+  .svc-head h2{font-family:var(--serif);font-weight:700;font-size:var(--title);line-height:1.3;color:var(--ink)}
+  .svc-head p{font-size:17px;line-height:1.8;color:var(--gray-1)}
+  .btn-solid{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--white);padding:18px 36px;font-size:16px;font-weight:500;letter-spacing:.04em;transition:background .3s ease}
+  .btn-solid:hover{background:var(--ink-2);color:var(--white)}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .card-wrap{display:flex}
+  .card{flex:1;position:relative;display:flex;flex-direction:column;gap:16px;min-height:220px;background:var(--ink-2);padding:40px 40px 72px;color:var(--white);transition:background .3s ease,transform .3s ease}
+  .card:hover{background:var(--ink);transform:scale(1.02)}
+  .card .num{font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:2px;color:var(--gray-3)}
+  .card h3{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.4;color:var(--white)}
+  .card p{font-size:15px;line-height:1.75;color:var(--gray-4);text-wrap:pretty}
+  .card svg{position:absolute;right:36px;bottom:32px}
+  @media (max-width:1199px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:767px){ .cards{grid-template-columns:1fr} }
+
+  /* Footer */
+  footer{background:var(--ink);color:var(--white);padding:80px 0 40px}
+  footer .wrap{display:flex;flex-direction:column;gap:48px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1.4fr 1fr;gap:40px}
+  .foot-col{display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.7;color:var(--gray-4)}
+  .foot-col .label{font-size:13px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--white)}
+  .foot-col a{color:var(--gray-4)}
+  .foot-col .tel{font-size:22px;font-weight:700;color:var(--white)}
+  .foot-brand{display:flex;flex-direction:column;gap:16px}
+  .foot-brand span:first-child{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--white)}
+  .foot-brand span:last-child{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gray-3)}
+  .foot-bottom{border-top:1px solid #2A2A2A;padding-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px;color:#8A8A8A}
+  footer mark.ph{background:rgba(255,241,194,.2)}
+  @media (max-width:767px){ footer{padding-top:60px} .foot-grid{grid-template-columns:1fr} }
+
+  /* Floating CTA */
+  .fab{position:fixed;z-index:60;right:32px;bottom:32px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--ink);color:var(--white);padding:18px 30px;font-size:16px;font-weight:500;letter-spacing:.06em;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 32px rgba(0,0,0,.28);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .4s ease,transform .4s cubic-bezier(.2,.7,.2,1),background .3s ease}
+  .fab.show{opacity:1;transform:none;pointer-events:auto}
+  .fab:hover{background:var(--ink-2);color:var(--white)}
+  @media (max-width:767px){ .fab{left:16px;right:16px;bottom:16px} }
+
+  @keyframes jd-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+  @keyframes jd-drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-1.5%,-1%,0)}}
+  @keyframes jd-cue{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .cue-track span{animation:none}
+    .card,.card:hover{transition:none;transform:none}
+    .fab{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="정담 법률사무소 홈">
+      <span class="brand-mark">正</span>
+      <span class="brand-txt"><span class="brand-name">정담 법률사무소</span><span class="brand-sub">Law Office Jeongdam</span></span>
+    </a>
+    <nav class="menu" aria-label="주 메뉴" data-nav></nav>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-menu" aria-label="모바일 메뉴" data-nav data-mobile></nav>
+</header>
+
+<main>
+  <section class="hero" id="top" aria-label="메인">
+    <div class="hero-par" data-parallax>
+      <div class="hero-zoom" data-zoom>
+        <img src="hero.jpg" alt="하늘을 향해 솟은 도시 빌딩 숲을 아래에서 올려다본 모습" />
+      </div>
+    </div>
+    <div class="hero-shade"></div>
+    <div class="hero-content" data-hero-content>
+      <div class="wrap">
+        <div class="hero-kicker">
+          <span class="hero-line" data-line></span>
+          <span data-reveal data-delay="500">Law Office Jeongdam</span>
+        </div>
+        <h1>
+          <span class="mask"><span data-mask data-delay="600">정답을 말하기 전에,</span></span>
+          <span class="mask"><span data-mask data-delay="780">당신의 이야기를</span></span>
+          <span class="mask"><span data-mask data-delay="960"><span class="ul-word">끝까지<i data-underline></i></span> 듣겠습니다.</span></span>
+        </h1>
+        <div class="hero-sub" data-reveal data-delay="1400">
+          <p>정담 법률사무소는 사건이 아닌, 사람을 변호합니다.</p>
+          <a href="#contact" class="btn-outline">상담 예약하기</a>
+        </div>
+      </div>
+    </div>
+    <a href="#about" class="cue" aria-label="아래로 스크롤"><small>Scroll</small><span class="cue-track"><span aria-hidden="true"></span></span></a>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-photo" data-reveal>
+        <img src="about.jpg" alt="책 위에 놓인 법봉과 정의의 저울" loading="lazy" />
+      </div>
+      <div class="about-text" data-reveal data-delay="200">
+        <div class="eyebrow">Welcome</div>
+        <h2 id="about-title">정담 법률사무소에<br />방문해 주셔서 감사합니다</h2>
+        <!-- 경력 정보는 실제 확인 후 채울 것. 대괄호가 남아 있으면 노란색으로 표시된다. -->
+        <p class="creds" data-ph>대표변호사 [대표변호사 이름] · 법조 경력 [ ]년 · [주요 경력 — 확인된 것만]</p>
+        <div class="rule"></div>
+        <div class="steps">
+          <div><b>01</b><span>사건 내용을 3줄로 보내주세요</span></div>
+          <div><b>02</b><span>상담 가능 여부와 일정을 안내해 드립니다</span></div>
+          <div><b>03</b><span>상담 후 맡길지는 천천히 정하셔도 됩니다</span></div>
+          <p>상담이 끝났다고 바로 선임을 요청하지 않습니다.</p>
+        </div>
+        <p class="about-body">수임부터 선고까지, 대표변호사가 모든 사건을 직접 검토하고 법정에 섭니다. 사건을 맡긴 순간부터 혼자 견디지 않도록 곁을 지키겠습니다.</p>
+        <a href="#lawyers" class="link-more">변호사 소개 더보기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="svc-head" data-reveal>
+        <div>
+          <div class="eyebrow">Law Services</div>
+          <h2 id="services-title">업무분야</h2>
+          <p>이론이 아닌 실제 분쟁의 현장에서 쌓은 경험으로,<br />가장 빠르고 현실적인 해결의 길을 제시합니다.</p>
+        </div>
+        <a href="#services" class="btn-solid">전체보기 →</a>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><span>정담 법률사무소</span><span>Law Office Jeongdam</span></div>
+      <div class="foot-col" data-ph>
+        <span class="label">Address</span>
+        <span>[도로명 주소]</span>
+        <span>대표변호사 [이름] · 사업자등록번호 [000-00-00000]</span>
+      </div>
+      <div class="foot-col" data-ph>
+        <span class="label">Contact</span>
+        <a class="tel" href="#" data-tel="[대표 전화번호]">[대표 전화번호]</a>
+        <a href="#" data-mail="[이메일]">[이메일]</a>
+        <span>[상담 가능 시간 — 예: 평일 09:00 – 18:00]</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Law Office Jeongdam. All rights reserved.</span>
+      <span>본 홈페이지의 내용은 법률 자문이 아니며, 구체적 사안은 상담을 통해 확인하시기 바랍니다.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#contact" class="fab" id="fab" aria-label="상담 예약하기" tabindex="-1">
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5"><rect x="3" y="5" width="18" height="16"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+  상담 예약하기
+</a>
+
+<script>
+(function(){
+  var NAV = [
+    ['사무소소개','#about'],['변호사소개','#about'],['업무분야','#services'],
+    ['승소사례','#services'],['칼럼','#services'],['상담문의','#contact']
+  ];
+  var SERVICES = [
+    ['세금 · 조세','세무조사부터 조세불복까지, 법률과 회계를 함께 아는 전략으로 대응합니다.'],
+    ['민사','손해배상, 계약 분쟁, 채권 회수까지 당신의 권리를 끝까지 되찾겠습니다.'],
+    ['형사','수사 초기부터 재판까지, 첫 진술의 순간부터 곁에서 방어합니다.'],
+    ['이혼 · 상속 · 가사','가장 어려운 결정의 순간, 감정보다 단단한 해법으로 함께합니다.'],
+    ['부동산','매매·임대차·재개발 분쟁, 복잡한 권리관계를 명확하게 정리합니다.'],
+    ['기업자문','계약 검토와 리스크 관리로, 분쟁이 생기기 전에 기업을 지킵니다.'],
+    ['행정','부당한 처분과 과도한 규제, 놓치지 않고 바로잡겠습니다.'],
+    ['지식재산권','특허·상표·저작권, 당신이 만든 가치를 빈틈없이 보호합니다.'],
+    ['노동','임금 체불, 부당해고, 산업재해까지 일하는 사람의 권리를 지킵니다.']
+  ];
+
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  var fab = document.getElementById('fab');
+
+  document.querySelectorAll('[data-nav]').forEach(function(el){
+    el.innerHTML = NAV.map(function(n){ return '<a href="'+n[1]+'">'+n[0]+'</a>'; }).join('');
+  });
+  document.getElementById('cards').innerHTML = SERVICES.map(function(s,i){
+    return '<div class="card-wrap" data-reveal data-delay="'+((i%3)*120)+'"><a href="#contact" class="card">' +
+      '<span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p>' +
+      '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.25"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>';
+  }).join('');
+
+  // [대괄호] 미확인 정보 하이라이트
+  document.querySelectorAll('[data-ph] span, [data-ph] a, p[data-ph]').forEach(function(el){
+    if (/\[[^\]]*\]/.test(el.textContent)) el.innerHTML = el.innerHTML.replace(/\[[^\]]*\]/g, function(m){ return '<mark class="ph">'+m+'</mark>'; });
+  });
+  var isPh = function(v){ return /^\[.*\]$/.test(v); };
+  document.querySelectorAll('[data-tel]').forEach(function(a){
+    var v = a.dataset.tel; if (!isPh(v)) a.href = 'tel:' + v.replace(/[^0-9+]/g,'');
+  });
+  document.querySelectorAll('[data-mail]').forEach(function(a){
+    var v = a.dataset.mail; if (!isPh(v)) a.href = 'mailto:' + v;
+  });
+
+  // 모바일 메뉴
+  function setMenu(open){
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    updateNav();
+  }
+  burger.addEventListener('click', function(){ setMenu(!nav.classList.contains('open')); });
+  document.querySelector('[data-mobile]').addEventListener('click', function(e){ if (e.target.tagName === 'A') setMenu(false); });
+  window.addEventListener('resize', function(){ if (window.innerWidth >= 768) setMenu(false); });
+
+  // 스크롤: 헤더 배경, 플로팅 버튼
+  function updateNav(){
+    nav.classList.toggle('solid', window.scrollY > 40 || nav.classList.contains('open'));
+    var show = window.scrollY > window.innerHeight * 0.6;
+    fab.classList.toggle('show', show);
+    fab.tabIndex = show ? 0 : -1;
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // 모션 (prefers-reduced-motion이면 전부 생략)
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  var IO = 'cubic-bezier(.77,0,.18,1)', EASE = 'cubic-bezier(.2,.7,.2,1)';
+  var zoom = document.querySelector('[data-zoom]');
+  zoom.style.animation = 'jd-zoom 2.4s '+EASE+' both, jd-drift 20s ease-in-out 2.4s infinite alternate';
+  var masks = [].slice.call(document.querySelectorAll('[data-mask]'));
+  var line = document.querySelector('[data-line]');
+  var ul = document.querySelector('[data-underline]');
+  masks.forEach(function(el){ el.style.transform = 'translateY(110%)'; el.style.transition = 'transform 1.2s '+IO+' '+(el.dataset.delay||0)+'ms'; });
+  line.style.transform = 'scaleX(0)'; line.style.transition = 'transform 1s '+IO+' 300ms';
+  ul.style.transform = 'scaleX(0)'; ul.style.transition = 'transform .9s '+IO+' 2000ms';
+  setTimeout(function(){
+    masks.forEach(function(el){ el.style.transform = 'translateY(0)'; });
+    line.style.transform = 'scaleX(1)'; ul.style.transform = 'scaleX(1)';
+  }, 60);
+
+  var par = document.querySelector('[data-parallax]');
+  var content = document.querySelector('[data-hero-content]');
+  window.addEventListener('scroll', function(){
+    var y = Math.min(window.scrollY, window.innerHeight);
+    par.style.transform = 'translate3d(0,'+(y*0.35)+'px,0)';
+    content.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * 0.75)));
+    content.style.transform = 'translate3d(0,'+(y*-0.15)+'px,0)';
+  }, { passive: true });
+
+  var els = [].slice.call(document.querySelectorAll('[data-reveal]'));
+  function show(el){ el.style.opacity = '1'; el.style.transform = 'none'; io.unobserve(el); }
+  els.forEach(function(el){
+    var d = el.dataset.delay || 0;
+    el.style.opacity = '0'; el.style.transform = 'translateY(32px)';
+    el.style.transition = 'opacity 1s '+EASE+' '+d+'ms, transform 1s '+EASE+' '+d+'ms';
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) show(e.target); });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function(el){ io.observe(el); });
+  // 안전장치: 3초 뒤에도 안 보이는 요소는 화면 안에 있으면 강제로 표시
+  setTimeout(function(){
+    els.forEach(function(el){ if (el.style.opacity === '0' && el.getBoundingClientRect().top < window.innerHeight) show(el); });
+  }, 3000);
+})();
+</script>
+</body>
+</html>
