@@ -146,6 +146,33 @@
   .fine{margin-top:90px;padding-top:40px;border-top:1px solid var(--glass-line);text-align:left;display:flex;flex-direction:column;gap:14px}
   .fine p{font-size:19px;line-height:1.6;color:var(--faint)}
   .fine b{color:var(--sub)}
+
+  /* v3 */
+  .quote{margin:60px auto 0;padding:44px 40px;font-size:40px;font-weight:700;line-height:1.4;letter-spacing:-.02em;border-radius:32px 32px 32px 6px;max-width:680px}
+  .quote small{display:block;font-size:18px;color:var(--faint);font-weight:500;margin-bottom:14px;letter-spacing:.04em}
+  .story{margin:64px auto 0;text-align:left;display:flex;flex-direction:column;gap:30px;max-width:680px}
+  .story p{font-size:28px;line-height:1.7;color:var(--sub);font-weight:500}
+  .story p b{color:var(--text)}
+  .inds{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+  .inds span{padding:18px 0;font-size:22px;font-weight:700;border-radius:16px}
+  .steps{display:flex;flex-direction:column;gap:18px;margin-top:70px;text-align:left}
+  .step{display:grid;grid-template-columns:120px 1fr;align-items:center;padding:42px 44px}
+  .step b{font-size:64px;line-height:1;letter-spacing:-.04em}
+  .step h3{font-size:36px;font-weight:700;letter-spacing:-.02em}
+  .step p{font-size:23px;color:var(--sub);margin-top:10px;line-height:1.5}
+  .step.free{border-color:rgba(214,180,106,.7);background:linear-gradient(180deg,rgba(214,180,106,.14),rgba(214,180,106,.02))}
+  .step .tag{display:inline-block;margin-left:12px;padding:4px 14px;border-radius:999px;background:var(--gold);color:#111;font-size:18px;vertical-align:middle}
+  .fork{display:flex;flex-direction:column;gap:18px;margin-top:64px;text-align:left}
+  .fork .box{padding:44px}
+  .fork h3{font-size:20px;letter-spacing:.2em;font-weight:700;margin-bottom:20px}
+  .fork .bad h3{color:var(--faint)} .fork .bad p{color:var(--sub)}
+  .fork .good{border-color:rgba(214,180,106,.6);background:linear-gradient(180deg,rgba(214,180,106,.13),rgba(214,180,106,.02))}
+  .fork .good h3{color:var(--gold)}
+  .fork p{font-size:31px;font-weight:700;line-height:1.5;letter-spacing:-.02em}
+  .qa{display:flex;flex-direction:column;gap:18px;margin-top:64px;text-align:left}
+  .qa .box{padding:38px 44px}
+  .qa h3{font-size:24px;color:var(--faint);font-weight:500;margin-bottom:12px}
+  .qa p{font-size:34px;font-weight:700;line-height:1.4;letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -163,26 +190,41 @@
   </div>
 </section>
 
-<!-- 02 HOOK -->
+<!-- 02 PROBLEM -->
 <section class="page">
-  <div class="eyebrow">THE REAL PROBLEM</div>
-  <h2 class="big">예쁜 홈페이지는<br><span class="dim">이미 많습니다.</span></h2>
+  <div class="eyebrow">WHY NOT YET</div>
+  <h2 class="big">홈페이지,<br><span class="g">왜 아직도</span><br>미루고 계신가요?</h2>
+  <div class="quote glass"><small>맡기려고 하면 꼭 듣는 말</small>"들어갈 문구 정리해서<br>보내주세요."</div>
+  <p class="sub" style="margin-top:56px">내 일은 누구보다 잘 아는데,<br><b>그걸 한 줄로 쓰는 건 이상하게 어렵습니다.</b></p>
   <div class="rule"></div>
-  <h2 class="big">그런데 왜<br><span class="g">문의는 안 올까요?</span></h2>
-  <div class="worries">
-    <div class="worry glass">디자인은 그럴듯한데, <b>무슨 곳인지 한눈에 안 보인다.</b></div>
-    <div class="worry glass">"최고", "신뢰", "정성" — <b>어디서나 본 말뿐이다.</b></div>
-    <div class="worry glass">들어갈 문구를 <b>대표님이 직접 써야 한다.</b></div>
-  </div>
-  <div class="rule"></div>
-  <h2 class="mid">답은 디자인이 아니라,<br><span class="g">첫 문장</span>에 있습니다.</h2>
+  <h2 class="mid">일 잘하는 곳이<br>설명을 못 해서<br><span class="g">손님을 놓치는 것.</span></h2>
+  <p class="sub">그게 제일 아깝습니다.</p>
 </section>
 
-<!-- 03 COPY -->
+<!-- 03 GUIDE -->
 <section class="page low">
+  <div class="eyebrow">WHO I AM</div>
+  <h2 class="big">안녕하세요,<br><span class="g">남형주입니다.</span></h2>
+  <div class="story">
+    <p>사회복지를 공부했고, 복지관 직업재활팀에서 1년 동안 일했습니다. 그때 한 일 중 하나가 <b>동네 사업장을 찾아가 사장님들을 만나는 일</b>이었습니다.</p>
+    <p><mark class="ph">[확인 필요]</mark> 처음 보는 사람에게 일을 맡길지 정할 때, 사람들은 생각보다 빨리 판단합니다. <b>그 짧은 순간에 무슨 말을 꺼내느냐가 전부</b>라는 걸 그때 배웠습니다.</p>
+    <p>홈페이지 첫 화면이 바로 그 순간입니다.</p>
+  </div>
+  <div class="rule"></div>
+  <h2 class="mid">그래서 저는<br><span class="g">첫 문장을 먼저</span> 씁니다.</h2>
+  <p class="sub">직접 설계해 본 업종, 12곳</p>
+  <div class="inds">
+    <span class="glass">병원</span><span class="glass">성형외과</span><span class="glass">법률사무소</span><span class="glass">세무회계</span>
+    <span class="glass">인테리어</span><span class="glass">펜션</span><span class="glass">스터디카페</span><span class="glass">베이커리</span>
+    <span class="glass">필라테스</span><span class="glass">식당</span><span class="glass">청소업체</span><span class="glass">카페</span>
+  </div>
+</section>
+
+<!-- 04 COPY -->
+<section class="page">
   <div class="eyebrow">COPYWRITING INCLUDED</div>
   <h2 class="big">손님은 첫 화면에서<br><span class="g">머무를지 정합니다.</span></h2>
-  <p class="sub">그래서 첫 문장은, <b>제가 씁니다.</b></p>
+  <p class="sub">문장 하나가 바뀌면, <b>회사가 달라 보입니다.</b></p>
   <div class="vs">
     <div class="before glass"><span class="label">어디서나 보는 문장</span><s>최고의 서비스로 고객 만족을 약속드립니다.</s></div>
     <div class="after"><span class="label">그 회사만의 문장</span><p>정답을 말하기 전에,<br>당신의 이야기를<br>끝까지 듣겠습니다.</p></div>
@@ -190,36 +232,8 @@
   <p class="note">직접 제작한 법률사무소 데모의 첫 화면 문구</p>
 </section>
 
-<!-- 04 NUMBERS -->
-<section class="page">
-  <div class="eyebrow">OUR PROMISE</div>
-  <h2 class="big">말 대신,<br><span class="g">결과물로 먼저</span><br>증명합니다.</h2>
-  <div class="nums">
-    <div class="num glass"><b class="g">0<small>원</small></b><div><h3>결제 전 시안 비용</h3><p>첫 화면을 보고 나서<br>진행할지 정하세요.</p></div></div>
-    <div class="num glass"><b class="g">48<small>시간</small></b><div><h3>첫 화면 도착</h3><p>문의 후 이틀 안에<br>휴대폰으로 열어 보세요.</p></div></div>
-    <div class="num glass"><b class="g">1<small>명</small></b><div><h3>처음부터 끝까지 담당</h3><p>상담한 사람이 문구, 디자인,<br>개발까지 직접 합니다.</p></div></div>
-  </div>
-</section>
-
-<!-- 05 THREE LINES -->
-<section class="page low">
-  <div class="eyebrow">HOW IT STARTS</div>
-  <h2 class="big">보내실 건<br><span class="g">딱 세 줄</span>입니다.</h2>
-  <div class="lines">
-    <div class="line glass"><span>01</span>상호</div>
-    <div class="line glass"><span>02</span>업종</div>
-    <div class="line glass"><span>03</span>지역</div>
-  </div>
-  <p class="sub">기획서도, 사진도, 문구도 없어도 됩니다.</p>
-  <div class="then">
-    <div class="rule" style="margin:40px auto"></div>
-    <p>48시간 후, 휴대폰으로 열어 보세요.</p>
-    <p class="g" style="font-size:48px;line-height:1.35">마음에 들면 결제.<br>아니면, 거기까지입니다.</p>
-  </div>
-</section>
-
-<!-- 06 PORTFOLIO -->
-<section class="page" style="padding:100px 56px">
+<!-- 05 PORTFOLIO -->
+<section class="page low" style="padding:100px 56px">
   <div class="eyebrow">DESIGN SAMPLE</div>
   <h2 class="big">템플릿이 아니라,<br><span class="g">업종부터 설계합니다.</span></h2>
   <div class="mosaic">
@@ -232,25 +246,30 @@
   <p class="note">데모 보기: <mark class="ph">[정식 도메인]</mark>/demo/jeongdam/</p>
 </section>
 
-<!-- 07 COMPARE -->
-<section class="page low">
-  <div class="eyebrow">SAME PRICE, DIFFERENT START</div>
-  <h2 class="big">같은 가격대,<br><span class="g">다른 출발선.</span></h2>
-  <div class="cmp">
-    <div class="col glass them"><h3>일반적인 진행</h3><dl>
-      <div><dt>시안 확인</dt><dd>결제 후</dd></div>
-      <div><dt>문구</dt><dd>의뢰인이 준비</dd></div>
-      <div><dt>모르는 정보</dt><dd>업체마다 다름</dd></div>
-      <div><dt>담당</dt><dd>업체마다 다름</dd></div>
-    </dl></div>
-    <div class="col glass us"><h3>브랜드설계소</h3><dl>
-      <div><dt>시안 확인</dt><dd>결제 전, 무료</dd></div>
-      <div><dt>문구</dt><dd>상담 후 직접 작성</dd></div>
-      <div><dt>모르는 정보</dt><dd>지어내지 않고 여쭤봄</dd></div>
-      <div><dt>담당</dt><dd>상담부터 오픈까지 1명</dd></div>
-    </dl></div>
+<!-- 06 PLAN -->
+<section class="page">
+  <div class="eyebrow">THE PLAN</div>
+  <h2 class="big">딱 3단계면<br><span class="g">끝납니다.</span></h2>
+  <div class="steps">
+    <div class="step glass"><b class="g">01</b><div><h3>세 줄 보내기</h3><p>상호, 업종, 지역.<br>기획서도 사진도 필요 없습니다.</p></div></div>
+    <div class="step glass free"><b class="g">02</b><div><h3>첫 화면 받기<span class="tag">무료</span></h3><p>48시간 안에, 문구까지 쓴 화면을<br>휴대폰 링크로 보내드립니다.</p></div></div>
+    <div class="step glass"><b class="g">03</b><div><h3>마음에 들면 결제</h3><p>10분 상담 후 나머지를 완성합니다.<br>STANDARD 3일 · DELUXE 7일</p></div></div>
   </div>
-  <p class="note">"일반적인 진행"은 크몽 상위 홈페이지 제작 서비스들이 공개한 진행 절차를 기준으로 정리했습니다.</p>
+  <div class="rule"></div>
+  <h2 class="mid">마음에 들면 결제.<br><span class="g">아니면, 거기까지입니다.</span></h2>
+</section>
+
+<!-- 07 STAKES / SUCCESS -->
+<section class="page low">
+  <div class="eyebrow">BEFORE THEY CALL</div>
+  <h2 class="big">손님은 연락하기 전에<br><span class="g">먼저 찾아봅니다.</span></h2>
+  <div class="fork">
+    <div class="box glass bad"><h3>첫 화면이 말하지 못하면</h3>
+      <p>손님은 말없이 다음 곳을 엽니다.<br>왜 연락이 없었는지는 끝내 모릅니다.</p></div>
+    <div class="box glass good"><h3>첫 화면이 말해 주면</h3>
+      <p>"어디서 보면 돼요?"<br>링크 하나로 답합니다.</p>
+      <p style="margin-top:22px">메뉴, 위치, 문의 방법을<br>매번 따로 설명하지 않아도 됩니다.</p></div>
+  </div>
 </section>
 
 <!-- 08 PACKAGES -->
@@ -260,45 +279,39 @@
   <div class="pkgs">
     <div class="pkg glass">
       <div class="k">STANDARD</div><h3>원페이지</h3>
-      <div class="p">35<small>만 원</small></div><div class="v">VAT 포함</div>
+      <div class="p">35<small>만 원</small></div>
       <ul><li>1페이지 · 섹션 8개</li><li>전 섹션 카피라이팅</li><li>문의 폼 · 전화 · 카톡</li><li>작업 3일 · 수정 3회</li></ul>
     </div>
     <div class="pkg glass hot">
       <div class="k">DELUXE</div><h3>5페이지</h3>
-      <div class="p">59<small>만 원</small></div><div class="v">VAT 포함</div>
+      <div class="p">59<small>만 원</small></div>
       <ul><li>메인 + 서브 4페이지</li><li>전 페이지 카피라이팅</li><li>STANDARD 전부 포함</li><li>작업 7일 · 수정 3회</li></ul>
     </div>
   </div>
   <div class="both glass"><b>두 패키지 모두</b> 결제 전 무료 첫 화면 시안 · PC·모바일 반응형 · 기본 검색 등록 포함</div>
 </section>
 
-<!-- 09 PROMISE -->
+<!-- 09 ANSWERS -->
 <section class="page low">
-  <div class="eyebrow">HONEST TERMS</div>
-  <h2 class="big">약속하는 것,<br><span class="dim">약속하지 않는 것.</span></h2>
-  <div class="prom">
-    <div class="box glass yes"><h3>약속합니다</h3><ul>
-      <li>결제 전에 첫 화면을 먼저 보여드립니다</li>
-      <li>문구는 상담 후 직접 씁니다</li>
-      <li>확인해 주신 정보만 씁니다</li>
-    </ul></div>
-    <div class="box glass no"><h3>약속하지 않습니다</h3><ul>
-      <li>검색 상위 노출 보장</li>
-      <li>확인 안 된 경력·후기·수치 기재</li>
-      <li>패키지 범위를 넘는 무제한 수정</li>
-    </ul></div>
+  <div class="eyebrow">BEFORE YOU ASK</div>
+  <h2 class="big">망설여지는 이유,<br><span class="g">먼저 답합니다.</span></h2>
+  <div class="qa">
+    <div class="box glass"><h3>결과물이 별로면요?</h3><p>결제 전에 먼저 보세요.<br>별로면 거기서 끝입니다.</p></div>
+    <div class="box glass"><h3>문구를 못 쓰겠어요.</h3><p>세 줄이면 됩니다. 문구는 제가 씁니다.</p></div>
+    <div class="box glass"><h3>수정하면 돈이 더 드나요?</h3><p>문구, 사진, 색상, 순서 변경은<br>3회까지 무료입니다.</p></div>
+    <div class="box glass"><h3>맡기고 나면 연락이 잘 되나요?</h3><p>상담한 사람이 끝까지 직접 만듭니다.<br>중간에 전달하는 사람이 없습니다.</p></div>
   </div>
 </section>
 
 <!-- 10 CTA -->
 <section class="page cta">
   <div class="eyebrow">START NOW</div>
-  <h2 class="mega" style="font-size:84px">지금 문의하면,<br>이틀 뒤<br><span class="g">휴대폰으로 도착합니다.</span></h2>
+  <h2 class="mega" style="font-size:80px">아직 정하지 않으셨어도<br><span class="g">괜찮습니다.</span></h2>
+  <p class="sub">첫 화면만 받아 보세요. <b>비용은 없습니다.</b></p>
   <div class="send"><span>상호</span><span>업종</span><span>지역</span></div>
-  <p class="sub">이 세 가지만 문의하기로 보내주세요.</p>
+  <p class="sub">이 세 줄을 문의하기로 보내주시면,<br>이틀 뒤 휴대폰으로 도착합니다.</p>
   <div class="fine">
-    <p><b>무료 시안 범위</b> — 첫 화면 한 장. 나머지 섹션과 기능은 결제 후 제작합니다.</p>
-    <p><b>무료 수정</b> — 문구, 사진, 색상, 섹션 순서 변경. 시안 확정 후 전체 레이아웃 변경이나 기능 추가는 비용을 협의합니다.</p>
+    <p><b>무료 시안 범위</b> — 첫 화면 한 장. 나머지 섹션과 기능은 결제 후 만듭니다.</p>
     <p><b>도메인</b> — 별도 구매, 연 <mark class="ph">[도메인 연간 비용]</mark> 수준. 구매와 연결은 도와드립니다.</p>
   </div>
 </section>
