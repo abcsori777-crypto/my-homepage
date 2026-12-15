@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
   const b = await chromium.launch(fs.existsSync(sys) ? { executablePath: sys } : {});
   const p = await b.newPage({ viewport: { width: 700, height: 540 }, deviceScaleFactor: 2 });
   await p.goto('file://' + path.join(__dirname, 'thumb.html'));
-  await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+  await p.evaluate(() => document.fonts.ready); await p.waitForSelector('body[data-ready]'); await p.waitForTimeout(200);
   await (await p.$('.t')).screenshot({ path: path.join(__dirname, 'out/thumb.png') });
   await b.close();
 })();

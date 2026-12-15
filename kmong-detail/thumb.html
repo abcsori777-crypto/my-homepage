@@ -13,19 +13,19 @@ body{background:#333;font-family:'Pretendard',sans-serif;word-break:keep-all}
   radial-gradient(60% 30% at 50% 0%,rgba(214,180,106,.18),transparent 70%)}
 /* 바닥 반사 라인 */
 .t::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(transparent,rgba(214,180,106,.10));border-top:1px solid rgba(214,180,106,.25)}
-.top{position:absolute;left:34px;top:34px;font-size:76px;font-weight:700;letter-spacing:-.045em;line-height:1;text-shadow:0 4px 0 #000,0 0 24px rgba(0,0,0,.8);z-index:3}
-.copy{position:absolute;left:34px;top:150px;z-index:3}
-.key{font-size:80px;font-weight:700;letter-spacing:-.05em;line-height:1;
-  background:linear-gradient(180deg,#FFF3CF 0%,#F2D488 40%,#C99A3E 75%,#9C7A36 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 4px 0 #000) drop-shadow(0 0 18px rgba(214,180,106,.35))}
-.l2{font-size:31px;font-weight:700;letter-spacing:-.03em;margin-top:10px;line-height:1.2;text-shadow:0 3px 0 #000}
+.top{position:absolute;left:34px;top:22px;font-size:110px;font-weight:700;letter-spacing:-.04em;line-height:1;white-space:nowrap;text-shadow:0 1px 0 #d9d9d9,0 2px 0 #bdbdbd,0 3px 0 #a3a3a3,0 4px 0 #8a8a8a,0 5px 0 #6f6f6f,0 6px 0 #555,0 10px 18px rgba(0,0,0,.85);z-index:3}
+.copy{position:absolute;left:34px;top:162px;z-index:3}
+.key{font-size:88px;font-weight:700;letter-spacing:-.05em;line-height:1;
+  background:linear-gradient(180deg,#FFF6D8 0%,#F5D98F 38%,#D4A548 70%,#A8812F 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 #8f6b22) drop-shadow(0 1px 0 #7a5a1b) drop-shadow(0 1px 0 #654914) drop-shadow(0 1px 0 #50390f) drop-shadow(0 1px 0 #3d2b0b) drop-shadow(0 8px 12px rgba(0,0,0,.85))}
+.l2{font-size:37px;font-weight:700;letter-spacing:-.035em;margin-top:12px;line-height:1.2;text-shadow:0 1px 0 #bdbdbd,0 2px 0 #8a8a8a,0 3px 0 #555,0 6px 10px rgba(0,0,0,.85)}
 .l2 em{font-style:normal;color:#F2D488}
-.tag{display:inline-block;margin-top:12px;padding:5px 12px;border:1.5px solid #D6B46A;border-radius:6px;font-size:19px;font-weight:700;color:#F2D488;letter-spacing:.02em}
+.tag{display:inline-block;margin-top:14px;padding:6px 14px;border:2px solid #D6B46A;border-radius:8px;font-size:24px;font-weight:700;color:#F5D98F;letter-spacing:-.01em;background:rgba(214,180,106,.08);box-shadow:0 4px 0 rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.15)}
 .pill{position:absolute;left:30px;bottom:26px;z-index:3;padding:11px 18px;border-radius:10px;background:rgba(10,12,20,.85);border:1px solid rgba(255,255,255,.18);font-size:21px;font-weight:700;letter-spacing:-.02em}
 .pill b{color:#F2D488}
-.tab{position:absolute;right:-6px;top:150px;width:320px;border:9px solid #111;border-radius:20px;overflow:hidden;box-shadow:0 30px 50px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12);z-index:1}
-.tab img{display:block;width:100%;height:200px;object-fit:cover;object-position:left top}
-.ph{position:absolute;right:16px;top:268px;width:84px;border:5px solid #111;border-radius:16px;overflow:hidden;box-shadow:0 24px 40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.15);z-index:2}
+.tab{position:absolute;right:-8px;top:176px;width:300px;border:9px solid #111;border-radius:20px;overflow:hidden;box-shadow:0 30px 50px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12);z-index:1}
+.tab img{display:block;width:100%;height:188px;object-fit:cover;object-position:left top}
+.ph{position:absolute;right:14px;top:288px;width:80px;border:5px solid #111;border-radius:16px;overflow:hidden;box-shadow:0 24px 40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.15);z-index:2}
 .ph img{display:block;width:100%}
 </style></head><body>
 <div class="t">
@@ -38,4 +38,5 @@ body{background:#333;font-family:'Pretendard',sans-serif;word-break:keep-all}
   <div class="tab"><img src="shots/jeongdam-desktop.png" alt=""></div>
   <div class="ph"><img src="shots/jeongdam-mobile.png" alt=""></div>
 </div>
+<script>document.fonts.ready.then(()=>{const t=document.querySelector(".top");t.style.fontSize=(110*(652-68)/t.getBoundingClientRect().width)+"px";document.body.dataset.ready=1});</script>
 </body></html>
