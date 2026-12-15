@@ -23,15 +23,16 @@ const FONT_CSS = ['Regular:400', 'Medium:500', 'Bold:700'].map(s => {
   let p = await page({ viewport: { width: 1440, height: 900 } });
   await p.goto(DEMO + 'jeongdam/index.html'); await p.waitForTimeout(800);
   await p.screenshot({ path: path.join(ROOT, 'shots/jeongdam-desktop.png') });
+  await p.screenshot({ path: path.join(ROOT, 'shots/jd-hero.png'), clip: { x: 0, y: 0, width: 1440, height: 810 } });
+  for (const id of ['about', 'services']) {
+    await p.evaluate(i => window.scrollTo(0, document.getElementById(i).offsetTop), id); await p.waitForTimeout(500);
+    await p.screenshot({ path: path.join(ROOT, `shots/jd-${id}.png`) });
+  }
   await p.close();
 
   p = await page({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   await p.goto(DEMO + 'jeongdam/index.html'); await p.waitForTimeout(800);
   await p.screenshot({ path: path.join(ROOT, 'shots/jeongdam-mobile.png') });
-  await p.goto(DEMO + 'salon/index.html'); await p.waitForTimeout(800);
-  await p.screenshot({ path: path.join(ROOT, 'shots/salon-mobile.png') });
-  await p.evaluate(() => window.scrollTo(0, document.getElementById('menu').offsetTop - 60)); await p.waitForTimeout(400);
-  await p.screenshot({ path: path.join(ROOT, 'shots/salon-menu.png') });
   await p.close();
 
   p = await b.newPage({ viewport: { width: 940, height: 1200 }, deviceScaleFactor: 2 });
