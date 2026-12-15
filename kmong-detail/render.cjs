@@ -35,7 +35,7 @@ const FONT_CSS = ['Regular:400', 'Medium:500', 'Bold:700'].map(s => {
   await p.screenshot({ path: path.join(ROOT, 'shots/jeongdam-mobile.png') });
   await p.close();
 
-  p = await b.newPage({ viewport: { width: 940, height: 1200 }, deviceScaleFactor: 2 });
+  p = await b.newPage({ viewport: { width: 940, height: 1200 }, deviceScaleFactor: 1.8 });
   await p.goto('file://' + path.join(ROOT, 'detail.html'));
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
   const pages = await p.$$('.page');
@@ -43,7 +43,7 @@ const FONT_CSS = ['Regular:400', 'Medium:500', 'Bold:700'].map(s => {
     const f = path.join(ROOT, 'out', String(i + 1).padStart(2, '0') + '.png');
     await pages[i].screenshot({ path: f });
     const bb = await pages[i].boundingBox();
-    console.log(path.basename(f), `${bb.width}x${Math.round(bb.height)} (x2)`);
+    console.log(path.basename(f), `${bb.width}x${Math.round(bb.height)} (x1.8)`);
   }
   await b.close();
 })();
