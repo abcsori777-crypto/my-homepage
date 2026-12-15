@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>크몽 상세페이지 — 브랜드설계소 홈페이지 제작</title>
+<!--
+  크몽 상세 이미지 원본. 각 .page 하나가 이미지 한 장(가로 860px)이 된다.
+  렌더: node render.cjs  → out/01.png ~ out/09.png
+  [대괄호]는 올리기 전에 채울 것.
+-->
+<style>
+  @font-face{font-family:'Pretendard';font-weight:400;src:url(fonts/Pretendard-Regular.woff2) format('woff2')}
+  @font-face{font-family:'Pretendard';font-weight:500;src:url(fonts/Pretendard-Medium.woff2) format('woff2')}
+  @font-face{font-family:'Pretendard';font-weight:700;src:url(fonts/Pretendard-Bold.woff2) format('woff2')}
+  :root{
+    --navy:#0F1B33; --navy-2:#1A2848; --navy-3:#24345A; --gold:#C9A45C; --gold-2:#E6CC92;
+    --ivory:#F6F2EA; --ink:#141414; --muted:#5E6573; --line:#E3DDD0; --white:#FFFFFF; --ph:#FFF1C2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#666;font-family:'Pretendard',sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+  .page{width:860px;margin:0 auto 40px;position:relative;overflow:hidden;padding:96px 64px}
+  .dark{background:var(--navy);color:var(--white)}
+  .ivory{background:var(--ivory)}
+  .white{background:var(--white)}
+  .eyebrow{font-size:16px;font-weight:700;letter-spacing:.18em;color:var(--gold);margin-bottom:22px}
+  h1{font-size:54px;line-height:1.32;font-weight:700;letter-spacing:-.02em}
+  h2{font-size:42px;line-height:1.36;font-weight:700;letter-spacing:-.02em}
+  .lead{font-size:24px;line-height:1.7;margin-top:24px;color:var(--muted)}
+  .dark .lead{color:rgba(255,255,255,.78)}
+  .gold{color:var(--gold)}
+  .center{text-align:center}
+  .tiny{font-size:17px;color:var(--muted);line-height:1.6}
+  .dark .tiny{color:rgba(255,255,255,.55)}
+  mark.ph{background:var(--ph);color:#141414;padding:0 4px;border-radius:3px}
+
+  /* 01 hero */
+  .hero{padding-bottom:0;min-height:1180px}
+  .hero h1 .u{box-shadow:inset 0 -14px 0 rgba(201,164,92,.38)}
+  .badge0{display:inline-flex;align-items:baseline;gap:10px;margin-top:36px;border:1.5px solid var(--gold);border-radius:999px;padding:14px 28px;font-size:22px;font-weight:700;color:var(--gold-2)}
+  .badge0 b{font-size:30px;color:var(--gold)}
+  .devices{position:relative;height:560px;margin-top:64px}
+  .laptop{position:absolute;left:-10px;top:40px;width:640px}
+  .laptop .screen{border:14px solid #222;border-bottom-width:18px;border-radius:16px 16px 0 0;background:#000;overflow:hidden;aspect-ratio:16/10}
+  .laptop .screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .laptop .base{height:18px;background:linear-gradient(#cfd3da,#9aa0aa);border-radius:0 0 18px 18px;margin:0 -36px}
+  .phone{position:absolute;right:10px;top:0;width:250px;border:11px solid #111;border-radius:40px;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  .phone img{width:100%;display:block}
+  .cap{position:absolute;right:12px;bottom:18px;font-size:17px;color:rgba(255,255,255,.5)}
+
+  /* 02 pain */
+  .bubbles{margin-top:56px;display:flex;flex-direction:column;gap:22px}
+  .bubble{max-width:560px;background:var(--white);border:1px solid var(--line);border-radius:22px 22px 22px 6px;padding:24px 30px;font-size:24px;font-weight:500;line-height:1.5;box-shadow:0 8px 24px rgba(15,27,51,.06)}
+  .bubble:nth-child(2){align-self:flex-end;border-radius:22px 22px 6px 22px}
+  .bubble small{display:block;font-size:18px;color:var(--muted);font-weight:400;margin-top:6px}
+  .turn{margin-top:72px;padding-top:56px;border-top:1px solid var(--line);text-align:center}
+  .turn p{font-size:22px;color:var(--muted);margin-bottom:14px}
+  .turn h2 .gold{color:#A8843E}
+
+  /* 03 free draft */
+  .flow{display:flex;flex-direction:column;gap:18px;margin-top:56px}
+  .flow-card{background:var(--navy-2);border:1px solid var(--navy-3);border-radius:20px;padding:32px 36px;display:flex;gap:28px;align-items:center}
+  .flow-card .n{flex:0 0 64px;height:64px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .flow-card h3{font-size:28px;font-weight:700;margin-bottom:8px}
+  .flow-card p{font-size:21px;line-height:1.6;color:rgba(255,255,255,.72)}
+  .chips{display:flex;gap:10px;margin-top:14px}
+  .chip{border:1px solid var(--gold);color:var(--gold-2);border-radius:999px;padding:8px 18px;font-size:18px;font-weight:500}
+  .arrow{text-align:center;color:var(--gold);font-size:28px;line-height:1}
+  .zero{margin-top:48px;text-align:center;font-size:20px;color:rgba(255,255,255,.7)}
+  .zero b{display:block;font-size:64px;color:var(--gold);letter-spacing:-.02em;margin-bottom:6px}
+
+  /* 04 copy */
+  .ba{display:grid;grid-template-columns:1fr;gap:18px;margin-top:56px}
+  .ba-card{border-radius:20px;padding:34px 38px}
+  .ba-card .tag{display:inline-block;font-size:15px;font-weight:700;letter-spacing:.08em;border-radius:6px;padding:6px 12px;margin-bottom:18px}
+  .ba-before{background:#EEEAE2}
+  .ba-before .tag{background:#D9D3C6;color:#6B6455}
+  .ba-before q{font-size:28px;color:#8A8478;font-weight:500;quotes:none;text-decoration:line-through;text-decoration-color:rgba(138,132,120,.5)}
+  .ba-after{background:var(--navy);color:var(--white)}
+  .ba-after .tag{background:var(--gold);color:var(--navy)}
+  .ba-after q{font-size:34px;font-weight:700;line-height:1.45;quotes:none}
+  .ba-after .tiny{margin-top:16px}
+  .honest{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center;margin-top:72px;padding-top:64px;border-top:1px solid var(--line)}
+  .honest h3{font-size:32px;line-height:1.4;font-weight:700;margin-bottom:18px}
+  .honest p{font-size:22px;line-height:1.7;color:var(--muted)}
+  .honest img{width:300px;border-radius:24px;border:8px solid #111;display:block}
+
+  /* 05 compare */
+  table{width:100%;border-collapse:separate;border-spacing:0;margin-top:56px;font-size:23px}
+  th,td{padding:26px 22px;text-align:left;vertical-align:top;line-height:1.5}
+  thead th{font-size:18px;font-weight:700;letter-spacing:.04em}
+  thead th:nth-child(2){color:var(--muted)}
+  thead th:nth-child(3){background:var(--navy);color:var(--gold);border-radius:16px 16px 0 0}
+  tbody th{font-weight:700;width:170px;border-top:1px solid var(--line)}
+  tbody td{border-top:1px solid var(--line)}
+  tbody td:nth-child(2){color:var(--muted)}
+  tbody td:nth-child(3){background:var(--navy);color:var(--white);font-weight:500;border-top-color:var(--navy-3)}
+  tbody tr:last-child td:nth-child(3){border-radius:0 0 16px 16px}
+  .src{margin-top:22px}
+
+  /* 06 portfolio */
+  .shot{margin-top:40px;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .shot .bar{height:34px;background:#E9E9EC;display:flex;align-items:center;gap:7px;padding:0 14px}
+  .shot .bar i{width:11px;height:11px;border-radius:50%;background:#C9C9CE}
+  .shot img{width:100%;display:block}
+  .shot-label{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+  .shot-label b{font-size:22px}
+  .shot-label span{font-size:18px;color:rgba(255,255,255,.6)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+  .pair .ph-frame{border:10px solid #111;border-radius:34px;overflow:hidden}
+  .pair .ph-frame img{width:100%;display:block}
+  .pair p{margin-top:14px;font-size:20px;color:rgba(255,255,255,.7);text-align:center}
+  .notice{margin-top:48px;padding:22px 26px;border:1px dashed rgba(201,164,92,.6);border-radius:14px;font-size:20px;line-height:1.6;color:var(--gold-2)}
+
+  /* 07 packages */
+  .pkgs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+  .pkg{border:1.5px solid var(--line);border-radius:22px;padding:40px 34px;background:var(--white)}
+  .pkg.best{border-color:var(--navy);background:var(--navy);color:var(--white)}
+  .pkg .name{font-size:16px;font-weight:700;letter-spacing:.14em;color:var(--gold)}
+  .pkg h3{font-size:28px;font-weight:700;margin-top:10px}
+  .pkg .price{font-size:44px;font-weight:700;margin:22px 0 6px;letter-spacing:-.02em}
+  .pkg .vat{font-size:17px;color:var(--muted)}
+  .pkg.best .vat{color:rgba(255,255,255,.55)}
+  .pkg ul{list-style:none;margin-top:28px;border-top:1px solid var(--line);padding-top:22px;display:flex;flex-direction:column;gap:14px}
+  .pkg.best ul{border-top-color:var(--navy-3)}
+  .pkg li{font-size:21px;line-height:1.5;padding-left:28px;position:relative}
+  .pkg li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:8px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
+  .both{margin-top:28px;background:var(--white);border-radius:18px;padding:26px 32px;font-size:21px;line-height:1.7;color:var(--muted)}
+  .both b{color:var(--ink)}
+
+  /* 08 process */
+  .steps{margin-top:56px;display:flex;flex-direction:column}
+  .step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:30px 0;border-top:1px solid var(--navy-3)}
+  .step:last-child{border-bottom:1px solid var(--navy-3)}
+  .step .k{font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--gold)}
+  .step .k b{display:block;font-size:40px;letter-spacing:0;color:var(--white);margin-top:4px}
+  .step h3{font-size:27px;font-weight:700;margin-bottom:8px}
+  .step h3 em{font-style:normal;font-size:16px;font-weight:700;color:var(--navy);background:var(--gold);border-radius:6px;padding:4px 10px;margin-left:10px;vertical-align:middle}
+  .step p{font-size:21px;line-height:1.65;color:rgba(255,255,255,.72)}
+
+  /* 09 notes */
+  .notes{margin-top:48px;display:flex;flex-direction:column;gap:16px}
+  .note{background:var(--white);border-radius:18px;padding:28px 32px}
+  .note h3{font-size:25px;font-weight:700;margin-bottom:10px}
+  .note h3 span{color:var(--gold)}
+  .note p{font-size:21px;line-height:1.7;color:var(--muted)}
+  .cta{margin-top:56px;background:var(--navy);color:var(--white);border-radius:22px;padding:48px 40px;text-align:center}
+  .cta h2{font-size:36px}
+  .cta p{margin-top:16px;font-size:22px;color:rgba(255,255,255,.75);line-height:1.6}
+  .cta .chips{justify-content:center;margin-top:24px}
+</style>
+</head>
+<body>
+
+<!-- 01. 첫 화면 -->
+<section class="page dark hero">
+  <div class="eyebrow">BRAND DESIGN LAB · 홈페이지 제작</div>
+  <h1>결제하기 전에,<br><span class="u">우리 가게 이름이 들어간</span><br>첫 화면부터 보세요.</h1>
+  <p class="lead">상호·업종·지역만 알려주시면<br>48시간 안에 <b style="color:#fff">문구까지 쓴 첫 화면</b>을 링크로 보내드립니다.</p>
+  <div class="badge0">시안 비용 <b>0원</b> · 마음에 들 때만 결제</div>
+  <div class="devices">
+    <div class="laptop"><div class="screen"><img src="shots/jeongdam-desktop.png" alt=""></div><div class="base"></div></div>
+    <div class="phone"><img src="shots/jeongdam-mobile.png" alt=""></div>
+  </div>
+  <span class="cap">화면 예시: 직접 제작한 법률사무소 데모</span>
+</section>
+
+<!-- 02. 공감 -->
+<section class="page ivory">
+  <div class="eyebrow">홈페이지를 맡기려고 할 때</div>
+  <h2>이런 말, 한 번쯤<br>들어보셨을 거예요.</h2>
+  <div class="bubbles">
+    <div class="bubble">"들어갈 문구 정리해서 보내주세요."<small>무엇을 써야 할지 몰라서, 거기서 멈춥니다.</small></div>
+    <div class="bubble">"1차 시안은 결제 후에 보내드려요."<small>돈을 먼저 내고, 결과는 나중에 봅니다.</small></div>
+    <div class="bubble">"레이아웃 변경은 추가 비용이 있습니다."<small>생각했던 모습과 다르면, 바꾸기도 부담됩니다.</small></div>
+  </div>
+  <div class="turn">
+    <p>그래서 순서를 바꿨습니다.</p>
+    <h2>먼저 보여드리고,<br><span class="gold">결제는 그다음입니다.</span></h2>
+  </div>
+</section>
+
+<!-- 03. 무료 시안 -->
+<section class="page dark">
+  <div class="eyebrow">FREE FIRST SCREEN</div>
+  <h2>무료 첫 화면 시안,<br>이렇게 받으세요.</h2>
+  <div class="flow">
+    <div class="flow-card"><div class="n">1</div><div><h3>세 가지만 보내주세요</h3><p>기획서도, 사진도 없어도 됩니다.</p><div class="chips"><span class="chip">상호</span><span class="chip">업종</span><span class="chip">지역</span></div></div></div>
+    <div class="arrow">↓</div>
+    <div class="flow-card"><div class="n">2</div><div><h3>48시간 안에 링크가 도착합니다</h3><p>우리 가게 이름과 문구가 들어간 첫 화면을<br>휴대폰에서 바로 열어 보실 수 있습니다.</p></div></div>
+    <div class="arrow">↓</div>
+    <div class="flow-card"><div class="n">3</div><div><h3>마음에 들 때만 결제하세요</h3><p>아니다 싶으면 거기서 끝내셔도 됩니다.<br>비용도, 다시 연락드리는 일도 없습니다.</p></div></div>
+  </div>
+  <div class="zero"><b>0원</b>첫 화면 시안까지는 비용이 없습니다</div>
+</section>
+
+<!-- 04. 문구 -->
+<section class="page white">
+  <div class="eyebrow">COPYWRITING INCLUDED</div>
+  <h2>디자인보다 어려운 건,<br>첫 문장입니다.</h2>
+  <p class="lead">그래서 문구는 제가 씁니다.<br>짧게 여쭤보고, 손님이 첫 화면에서 "여기 괜찮겠다"고 느낄 문장을 직접 씁니다.</p>
+  <div class="ba">
+    <div class="ba-card ba-before"><span class="tag">어디서나 보는 문장</span><br><q>최고의 서비스로 고객 만족을 약속드립니다.</q></div>
+    <div class="ba-card ba-after"><span class="tag">그 가게만의 문장</span><br><q>정답을 말하기 전에,<br>당신의 이야기를 끝까지 듣겠습니다.</q><p class="tiny">직접 제작한 법률사무소 데모의 첫 화면 문구</p></div>
+  </div>
+  <div class="honest">
+    <div>
+      <h3>확인 안 된 내용은<br>쓰지 않습니다.</h3>
+      <p>경력, 수치, 후기처럼 사장님이 확인해 주지 않은 정보는 그럴듯하게 채우지 않습니다. 노란 칸으로 비워 두고 여쭤봅니다.</p>
+    </div>
+    <img src="shots/salon-menu.png" alt="">
+  </div>
+</section>
+
+<!-- 05. 비교 -->
+<section class="page ivory">
+  <div class="eyebrow">WHAT'S DIFFERENT</div>
+  <h2>무엇이 다른지,<br>직접 비교해 보세요.</h2>
+  <table>
+    <thead><tr><th></th><th>일반적인 진행</th><th>브랜드설계소</th></tr></thead>
+    <tbody>
+      <tr><th>시안 확인</th><td>결제 후 1차 시안</td><td>결제 전, 첫 화면 무료</td></tr>
+      <tr><th>문구</th><td>의뢰인이 정리해서 전달</td><td>짧은 상담 후 직접 작성</td></tr>
+      <tr><th>모르는 정보</th><td>업체마다 다름</td><td>빈칸으로 두고 여쭤봄</td></tr>
+      <tr><th>담당</th><td>업체마다 다름</td><td>상담한 사람이 문구·디자인·개발까지</td></tr>
+    </tbody>
+  </table>
+  <p class="tiny src">"일반적인 진행"은 크몽 상위 홈페이지 제작 서비스들의 공개된 진행 절차를 기준으로 정리했습니다.</p>
+</section>
+
+<!-- 06. 포트폴리오 -->
+<section class="page dark">
+  <div class="eyebrow">DEMO WORKS</div>
+  <h2>업종에 맞춰<br>처음부터 설계합니다.</h2>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="shots/jeongdam-desktop.png" alt=""></div>
+  <div class="shot-label"><b>법률사무소 홈페이지</b><span>PC · 데모</span></div>
+  <div class="pair">
+    <div><div class="ph-frame"><img src="shots/jeongdam-mobile.png" alt=""></div><p>법률사무소 · 모바일</p></div>
+    <div><div class="ph-frame"><img src="shots/salon-mobile.png" alt=""></div><p>미용실 원페이지 · 모바일</p></div>
+  </div>
+  <div class="notice">위 화면은 실제 의뢰 결과물이 아니라, 업종별로 직접 제작한 데모입니다.<br>데모 링크: <mark class="ph">[정식 도메인]</mark>/demo/jeongdam/ · <mark class="ph">[정식 도메인]</mark>/demo/salon/</div>
+</section>
+
+<!-- 07. 패키지 -->
+<section class="page ivory">
+  <div class="eyebrow">PACKAGE</div>
+  <h2>필요한 만큼만<br>고르세요.</h2>
+  <div class="pkgs">
+    <div class="pkg">
+      <div class="name">STANDARD</div>
+      <h3>원페이지 홈페이지</h3>
+      <div class="price">350,000원</div><div class="vat">VAT 포함</div>
+      <ul>
+        <li>1페이지 스크롤형 · 섹션 8개</li>
+        <li>전 섹션 카피라이팅</li>
+        <li>전화·카톡·지도 버튼, 문의 폼</li>
+        <li>작업 3일 · 수정 3회</li>
+      </ul>
+    </div>
+    <div class="pkg best">
+      <div class="name">DELUXE</div>
+      <h3>5페이지 홈페이지</h3>
+      <div class="price">590,000원</div><div class="vat">VAT 포함</div>
+      <ul>
+        <li>메인 + 서브 4페이지</li>
+        <li>전 페이지 카피라이팅</li>
+        <li>STANDARD 기능 모두 포함</li>
+        <li>작업 7일 · 수정 3회</li>
+      </ul>
+    </div>
+  </div>
+  <div class="both"><b>두 패키지 모두</b> 결제 전 무료 첫 화면 시안 · PC·모바일 반응형 · 기본 검색 등록이 포함됩니다.<br>작업일은 결제와 자료 확인 후부터 계산합니다.</div>
+</section>
+
+<!-- 08. 진행 순서 -->
+<section class="page dark">
+  <div class="eyebrow">PROCESS</div>
+  <h2>진행은 이렇게 됩니다.</h2>
+  <div class="steps">
+    <div class="step"><div class="k">STEP<b>01</b></div><div><h3>문의</h3><p>상호, 업종, 지역을 보내주세요. 참고하고 싶은 사이트가 있으면 함께 보내주세요.</p></div></div>
+    <div class="step"><div class="k">STEP<b>02</b></div><div><h3>무료 첫 화면 시안<em>0원</em></h3><p>48시간 안에 문구까지 쓴 첫 화면을 링크로 보내드립니다.</p></div></div>
+    <div class="step"><div class="k">STEP<b>03</b></div><div><h3>결제 · 10분 상담</h3><p>크몽 안전결제 후, 나머지 섹션에 들어갈 내용을 짧게 여쭤봅니다.</p></div></div>
+    <div class="step"><div class="k">STEP<b>04</b></div><div><h3>전체 제작</h3><p>STANDARD 3일 · DELUXE 7일. 작업 중인 화면을 실제 주소로 보시면서 수정 요청하시면 됩니다.</p></div></div>
+    <div class="step"><div class="k">STEP<b>05</b></div><div><h3>오픈</h3><p>완성 링크와 연결 방법을 안내해 드리고, 구매 확정을 요청드립니다.</p></div></div>
+  </div>
+</section>
+
+<!-- 09. 문의 전 확인 -->
+<section class="page ivory">
+  <div class="eyebrow">BEFORE YOU ASK</div>
+  <h2>문의 전에<br>확인해 주세요.</h2>
+  <div class="notes">
+    <div class="note"><h3><span>01</span> 무료 시안은 첫 화면 한 장입니다</h3><p>나머지 섹션과 기능 연결은 결제 후 진행합니다.</p></div>
+    <div class="note"><h3><span>02</span> 무료 수정 범위</h3><p>문구 수정, 사진 교체, 색상 변경, 섹션 순서 변경은 수정 횟수 안에서 무료입니다. 시안 확정 후 전체 레이아웃을 바꾸거나 패키지에 없는 기능을 추가하면 비용을 협의합니다.</p></div>
+    <div class="note"><h3><span>03</span> 도메인은 별도입니다</h3><p>홈페이지 주소(도메인)는 연 <mark class="ph">[도메인 연간 비용]</mark> 정도가 들며, 구매와 연결은 도와드립니다.</p></div>
+    <div class="note"><h3><span>04</span> 검색 상위 노출은 보장하지 않습니다</h3><p>기본 검색 등록까지 해 드립니다.</p></div>
+  </div>
+  <div class="cta">
+    <h2>상호, 업종, 지역.<br>이 세 가지면 시작합니다.</h2>
+    <p>문의하기로 보내주시면 48시간 안에<br>첫 화면을 링크로 보내드리겠습니다.</p>
+  </div>
+</section>
+
+</body>
+</html>
