@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0A0A0A" />
 <title>정담 법률사무소 | 사람을 먼저 듣는 법률 파트너</title>
 <meta name="description" content="정담 법률사무소는 세금·조세, 민사, 형사, 가사, 부동산, 기업자문 등 전 분야에서 대표변호사가 직접 사건을 책임지고 수행합니다." />
 <meta property="og:title" content="정담 법률사무소 | 사람을 먼저 듣는 법률 파트너" />
@@ -24,10 +25,12 @@
   @media (max-width:767px){ :root{ --section-pad:60px; --title:30px; --hero:32px; } }
 
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;touch-action:manipulation}
   body{background:var(--white);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
   a{color:var(--ink);text-decoration:none}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--gray-2);outline-offset:3px}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--white);color:var(--ink);padding:12px 18px;font-weight:500}
+  .skip:focus{top:16px}
   img{display:block}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
   .serif{font-family:var(--serif);font-weight:700}
@@ -121,6 +124,40 @@
   @media (max-width:1199px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:767px){ .cards{grid-template-columns:1fr} }
 
+  /* Consult — 상담 신청 */
+  .consult{scroll-margin-top:var(--nav-h);padding:var(--section-pad) 0;background:var(--white);border-top:1px solid var(--ink)}
+  .consult .wrap{display:grid;grid-template-columns:40fr 60fr;gap:96px;align-items:start}
+  .consult-intro{display:flex;flex-direction:column;gap:28px;position:sticky;top:calc(var(--nav-h) + 40px)}
+  .consult-intro h2{font-family:var(--serif);font-weight:700;font-size:var(--title);line-height:1.35;text-wrap:balance}
+  .consult-intro p{font-size:17px;line-height:1.85;color:var(--gray-1);text-wrap:pretty}
+  .consult-intro .after{font-size:15px;line-height:1.8;color:var(--gray-1);border-left:1px solid var(--ink);padding-left:20px}
+  .form{display:flex;flex-direction:column;gap:36px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .field{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .field label,.field .lab{font-size:15px;font-weight:500;color:var(--ink)}
+  .field label small{font-weight:400;color:var(--gray-2);margin-left:6px}
+  .field input,.field select,.field textarea{font:inherit;font-size:18px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--gray-4);border-radius:0;padding:10px 0;width:100%;transition:border-color .2s ease}
+  .field select{appearance:none;-webkit-appearance:none;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center;padding-right:28px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--ink)}
+  .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:none;border-bottom:2px solid var(--ink);padding-bottom:9px}
+  .field textarea{font-family:var(--serif);font-size:21px;line-height:1.9;min-height:220px;resize:vertical;border:1px solid var(--gray-4);padding:20px 22px;background:repeating-linear-gradient(transparent 0 39px,var(--line) 39px 40px) 0 0/100% 40px local;background-origin:content-box;background-clip:content-box}
+  .field textarea:focus-visible{border:1px solid var(--ink);outline:2px solid var(--ink);outline-offset:0;padding:20px 22px}
+  .field textarea::placeholder,.field input::placeholder{color:var(--gray-3)}
+  .count{align-self:flex-end;font-size:13px;color:var(--gray-2);font-variant-numeric:tabular-nums}
+  .err{font-size:14px;color:#B3261E;min-height:0}
+  .field.bad input,.field.bad textarea,.field.bad select{border-color:#B3261E}
+  .agree{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.7;color:var(--gray-1);cursor:pointer}
+  .agree input{width:20px;height:20px;margin-top:3px;accent-color:var(--ink);flex:none}
+  .agree b{color:var(--ink);font-weight:500}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .submit{align-self:flex-start;border:0;cursor:pointer;font:inherit}
+  .submit[disabled]{opacity:.6;cursor:progress}
+  .result{font-size:16px;line-height:1.7;padding:20px 24px;border:1px solid var(--ink);display:none}
+  .result.on{display:block}
+  .result.fail{border-color:#B3261E;color:#B3261E}
+  @media (max-width:1199px){ .consult .wrap{grid-template-columns:1fr;gap:48px} .consult-intro{position:static} }
+  @media (max-width:767px){ .row2{grid-template-columns:1fr;gap:36px} .field textarea{font-size:18px} }
+
   /* Footer */
   footer{background:var(--ink);color:var(--white);padding:80px 0 40px}
   footer .wrap{display:flex;flex-direction:column;gap:48px}
@@ -139,6 +176,7 @@
   /* Floating CTA */
   .fab{position:fixed;z-index:60;right:32px;bottom:32px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--ink);color:var(--white);padding:18px 30px;font-size:16px;font-weight:500;letter-spacing:.06em;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 32px rgba(0,0,0,.28);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .4s ease,transform .4s cubic-bezier(.2,.7,.2,1),background .3s ease}
   .fab.show{opacity:1;transform:none;pointer-events:auto}
+  .fab.away{opacity:0;transform:translateY(24px);pointer-events:none}
   .fab:hover{background:var(--ink-2);color:var(--white)}
   @media (max-width:767px){ .fab{left:16px;right:16px;bottom:16px} }
 
@@ -151,10 +189,12 @@
     .cue-track span{animation:none}
     .card,.card:hover{transition:none;transform:none}
     .fab{transition:none}
+    .field input,.field select,.field textarea{transition:none}
   }
 </style>
 </head>
 <body>
+<a href="#main" class="skip">본문으로 건너뛰기</a>
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -168,11 +208,11 @@
   <nav class="mobile-menu" aria-label="모바일 메뉴" data-nav data-mobile></nav>
 </header>
 
-<main>
+<main id="main">
   <section class="hero" id="top" aria-label="메인">
     <div class="hero-par" data-parallax>
       <div class="hero-zoom" data-zoom>
-        <img src="hero.jpg" alt="하늘을 향해 솟은 도시 빌딩 숲을 아래에서 올려다본 모습" />
+        <img src="hero.jpg" width="1672" height="941" fetchpriority="high" alt="하늘을 향해 솟은 도시 빌딩 숲을 아래에서 올려다본 모습" />
       </div>
     </div>
     <div class="hero-shade"></div>
@@ -189,7 +229,7 @@
         </h1>
         <div class="hero-sub" data-reveal data-delay="1400">
           <p>정담 법률사무소는 사건이 아닌, 사람을 변호합니다.</p>
-          <a href="#contact" class="btn-outline">상담 예약하기</a>
+          <a href="#consult" class="btn-outline">상담 신청하기</a>
         </div>
       </div>
     </div>
@@ -199,7 +239,7 @@
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <div class="about-photo" data-reveal>
-        <img src="about.jpg" alt="책 위에 놓인 법봉과 정의의 저울" loading="lazy" />
+        <img src="about.jpg" width="1536" height="1024" alt="책 위에 놓인 법봉과 정의의 저울" loading="lazy" />
       </div>
       <div class="about-text" data-reveal data-delay="200">
         <div class="eyebrow">Welcome</div>
@@ -214,7 +254,7 @@
           <p>상담이 끝났다고 바로 선임을 요청하지 않습니다.</p>
         </div>
         <p class="about-body">수임부터 선고까지, 대표변호사가 모든 사건을 직접 검토하고 법정에 섭니다. 사건을 맡긴 순간부터 혼자 견디지 않도록 곁을 지키겠습니다.</p>
-        <a href="#lawyers" class="link-more">변호사 소개 더보기 →</a>
+        <a href="#consult" class="link-more">사건 내용 보내기 →</a>
       </div>
     </div>
   </section>
@@ -227,9 +267,58 @@
           <h2 id="services-title">업무분야</h2>
           <p>이론이 아닌 실제 분쟁의 현장에서 쌓은 경험으로,<br />가장 빠르고 현실적인 해결의 길을 제시합니다.</p>
         </div>
-        <a href="#services" class="btn-solid">전체보기 →</a>
+        <a href="#consult" class="btn-solid">분야 상담 신청 →</a>
       </div>
       <div class="cards" id="cards"></div>
+    </div>
+  </section>
+  <section class="consult" id="consult" aria-labelledby="consult-title">
+    <div class="wrap">
+      <div class="consult-intro">
+        <h2 id="consult-title">어떤 일이 있었는지<br />들려주세요</h2>
+        <p>정리된 서류가 없어도 괜찮습니다. 지금 기억나는 만큼만 적어 주시면, 그다음은 저희가 여쭤보겠습니다.</p>
+        <p class="after" data-ph>보내주신 내용은 대표변호사가 직접 읽고, [상담 가능 시간 — 예: 평일 09:00–18:00] 안에 남겨주신 연락처로 연락드립니다.</p>
+      </div>
+
+      <form class="form" id="consult-form" novalidate>
+        <div class="row2">
+          <div class="field" data-f="name">
+            <label for="f-name">이름</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="50" placeholder="홍길동" required />
+            <span class="err" id="e-name" aria-live="polite"></span>
+          </div>
+          <div class="field" data-f="phone">
+            <label for="f-phone">연락처</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000" required />
+            <span class="err" id="e-phone" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="field" data-f="field">
+          <label for="f-field">상담 분야 <small>선택</small></label>
+          <select id="f-field" name="field" autocomplete="off"></select>
+        </div>
+
+        <div class="field" data-f="message">
+          <label for="f-message">어떤 일이 있었나요? <small>3줄이면 충분합니다</small></label>
+          <textarea id="f-message" name="message" maxlength="2000" autocomplete="off" placeholder="예: 작년에 맺은 임대차 계약이 끝났는데, 집주인이 보증금을 돌려주지 않고 있습니다…" required></textarea>
+          <span class="count" id="c-message" aria-hidden="true">0 / 2000</span>
+          <span class="err" id="e-message" aria-live="polite"></span>
+        </div>
+
+        <div class="hp" aria-hidden="true"><label for="f-web">비워 두세요</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+
+        <div class="field" data-f="consent">
+          <label class="agree" for="f-consent">
+            <input id="f-consent" name="consent" type="checkbox" required />
+            <span data-ph><b>개인정보 수집·이용에 동의합니다 (필수)</b><br />수집 항목: 이름, 연락처, 상담 내용 / 목적: 상담 연락 / 보유 기간: [보유 기간 — 예: 상담 종료 후 1년]</span>
+          </label>
+          <span class="err" id="e-consent" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="btn-solid submit" id="f-submit">상담 신청 보내기</button>
+        <p class="result" id="f-result" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 </main>
@@ -257,16 +346,20 @@
   </div>
 </footer>
 
-<a href="#contact" class="fab" id="fab" aria-label="상담 예약하기" tabindex="-1">
+<a href="#consult" class="fab" id="fab" aria-label="상담 신청하기" tabindex="-1">
   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5"><rect x="3" y="5" width="18" height="16"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
-  상담 예약하기
+  상담 신청하기
 </a>
 
 <script>
 (function(){
+  // ── 상담 신청 저장소 (Supabase) ──────────────────────────────
+  // 연결 방법: supabase/jeongdam-consultations.sql 실행 후 아래 두 값을 채운다.
+  // key에는 반드시 publishable 키(sb_publishable_…)만 넣는다. secret/service_role 키는 절대 금지.
+  var SUPABASE = { url: '[SUPABASE_URL]', key: '[SUPABASE_PUBLISHABLE_KEY]' };
+
   var NAV = [
-    ['사무소소개','#about'],['변호사소개','#about'],['업무분야','#services'],
-    ['승소사례','#services'],['칼럼','#services'],['상담문의','#contact']
+    ['사무소소개','#about'],['업무분야','#services'],['상담신청','#consult'],['오시는 길','#contact']
   ];
   var SERVICES = [
     ['세금 · 조세','세무조사부터 조세불복까지, 법률과 회계를 함께 아는 전략으로 대응합니다.'],
@@ -279,25 +372,26 @@
     ['지식재산권','특허·상표·저작권, 당신이 만든 가치를 빈틈없이 보호합니다.'],
     ['노동','임금 체불, 부당해고, 산업재해까지 일하는 사람의 권리를 지킵니다.']
   ];
+  var PH = /\[[^\]]*\]/g, PH_ONLY = /^\[.*\]$/, PHONE = /^[0-9+() -]{8,20}$/;   // js-hoist-regexp
+  var isPh = function(v){ return PH_ONLY.test(v); };
 
   var nav = document.getElementById('nav');
   var burger = document.getElementById('burger');
   var fab = document.getElementById('fab');
 
-  document.querySelectorAll('[data-nav]').forEach(function(el){
-    el.innerHTML = NAV.map(function(n){ return '<a href="'+n[1]+'">'+n[0]+'</a>'; }).join('');
-  });
+  var navHtml = NAV.map(function(n){ return '<a href="'+n[1]+'">'+n[0]+'</a>'; }).join('');
+  document.querySelectorAll('[data-nav]').forEach(function(el){ el.innerHTML = navHtml; });
   document.getElementById('cards').innerHTML = SERVICES.map(function(s,i){
-    return '<div class="card-wrap" data-reveal data-delay="'+((i%3)*120)+'"><a href="#contact" class="card">' +
+    return '<div class="card-wrap" data-reveal data-delay="'+((i%3)*120)+'"><a href="#consult" class="card" data-pick="'+s[0]+'">' +
       '<span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p>' +
       '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.25"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>';
   }).join('');
 
   // [대괄호] 미확인 정보 하이라이트
-  document.querySelectorAll('[data-ph] span, [data-ph] a, p[data-ph]').forEach(function(el){
-    if (/\[[^\]]*\]/.test(el.textContent)) el.innerHTML = el.innerHTML.replace(/\[[^\]]*\]/g, function(m){ return '<mark class="ph">'+m+'</mark>'; });
+  document.querySelectorAll('[data-ph] span, [data-ph] a, p[data-ph], span[data-ph]').forEach(function(el){
+    PH.lastIndex = 0;
+    if (PH.test(el.textContent)) el.innerHTML = el.innerHTML.replace(PH, function(m){ return '<mark class="ph">'+m+'</mark>'; });
   });
-  var isPh = function(v){ return /^\[.*\]$/.test(v); };
   document.querySelectorAll('[data-tel]').forEach(function(a){
     var v = a.dataset.tel; if (!isPh(v)) a.href = 'tel:' + v.replace(/[^0-9+]/g,'');
   });
@@ -305,29 +399,111 @@
     var v = a.dataset.mail; if (!isPh(v)) a.href = 'mailto:' + v;
   });
 
-  // 모바일 메뉴
+  // 모바일 메뉴 (Esc로 닫기)
   function setMenu(open){
     nav.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
-    updateNav();
+    schedule();
   }
   burger.addEventListener('click', function(){ setMenu(!nav.classList.contains('open')); });
   document.querySelector('[data-mobile]').addEventListener('click', function(e){ if (e.target.tagName === 'A') setMenu(false); });
-  window.addEventListener('resize', function(){ if (window.innerWidth >= 768) setMenu(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && nav.classList.contains('open')){ setMenu(false); burger.focus(); }
+  });
+  window.addEventListener('resize', function(){ if (window.innerWidth >= 768 && nav.classList.contains('open')) setMenu(false); });
 
-  // 스크롤: 헤더 배경, 플로팅 버튼
-  function updateNav(){
-    nav.classList.toggle('solid', window.scrollY > 40 || nav.classList.contains('open'));
-    var show = window.scrollY > window.innerHeight * 0.6;
+  // 플로팅 버튼: 상담 폼·푸터가 보이면 숨김 (가리지 않도록)
+  var away = 0;
+  if ('IntersectionObserver' in window){
+    var seen = new Set();
+    var fo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+      away = seen.size; schedule();
+    });
+    fo.observe(document.getElementById('consult')); fo.observe(document.getElementById('contact'));
+  }
+
+  // 스크롤 처리: 리스너 1개 + requestAnimationFrame으로 묶음 (client-event-listeners)
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var par = document.querySelector('[data-parallax]');
+  var content = document.querySelector('[data-hero-content]');
+  var ticking = false;
+  function frame(){
+    ticking = false;
+    var y = window.scrollY, h = window.innerHeight;
+    nav.classList.toggle('solid', y > 40 || nav.classList.contains('open'));
+    var show = y > h * 0.6 && !away;
     fab.classList.toggle('show', show);
     fab.tabIndex = show ? 0 : -1;
+    if (reduce || y > h) return;                       // js-early-exit
+    par.style.transform = 'translate3d(0,'+(y*0.35)+'px,0)';
+    content.style.cssText = 'opacity:'+Math.max(0, 1 - y / (h * 0.75))+';transform:translate3d(0,'+(y*-0.15)+'px,0)'; // js-batch-dom-css
   }
-  window.addEventListener('scroll', updateNav, { passive: true });
-  updateNav();
+  function schedule(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  frame();
+
+  // ── 상담 신청 폼 ─────────────────────────────────────────
+  var form = document.getElementById('consult-form');
+  var sel = document.getElementById('f-field');
+  sel.innerHTML = '<option value="">잘 모르겠어요</option>' + SERVICES.map(function(s){ return '<option>'+s[0]+'</option>'; }).join('');
+  document.getElementById('cards').addEventListener('click', function(e){
+    var c = e.target.closest('[data-pick]'); if (c) sel.value = c.dataset.pick;
+  });
+  var msg = document.getElementById('f-message'), cnt = document.getElementById('c-message');
+  msg.addEventListener('input', function(){ cnt.textContent = msg.value.length + ' / 2000'; });
+
+  var result = document.getElementById('f-result'), btn = document.getElementById('f-submit');
+  function say(text, fail){ result.textContent = text; result.className = 'result on' + (fail ? ' fail' : ''); }
+  function setErr(name, text){
+    form.querySelector('[data-f="'+name+'"]').classList.toggle('bad', !!text);
+    document.getElementById('e-'+name).textContent = text || '';
+    var input = form.elements[name]; input.setAttribute('aria-invalid', text ? 'true' : 'false');
+    if (text) input.setAttribute('aria-describedby', 'e-'+name); else input.removeAttribute('aria-describedby');
+  }
+  function validate(d){
+    var errs = {};
+    if (!d.name) errs.name = '이름을 적어 주세요.';
+    if (!PHONE.test(d.phone)) errs.phone = '연락 가능한 번호를 숫자로 적어 주세요. 예: 010-1234-5678';
+    if (d.message.length < 5) errs.message = '어떤 일인지 한 줄 이상 적어 주세요.';
+    if (!d.consent) errs.consent = '연락을 드리려면 개인정보 수집·이용 동의가 필요합니다.';
+    return errs;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = {
+      name: form.elements.name.value.trim(),
+      phone: form.elements.phone.value.trim(),
+      field: sel.value || null,
+      message: msg.value.trim(),
+      consent: form.elements.consent.checked
+    };
+    // 네트워크 전에 값싼 검사부터 (async-cheap-condition-before-await)
+    var errs = validate(d), first = null;
+    ['name','phone','message','consent'].forEach(function(k){ setErr(k, errs[k]); if (errs[k] && !first) first = k; });
+    if (first){ form.elements[first].focus(); return; }
+    if (form.elements.website.value){ say('신청을 받았습니다.'); form.reset(); return; }   // 스팸 봇
+    if (isPh(SUPABASE.url) || isPh(SUPABASE.key)){
+      say('데모 화면이라 실제로 접수되지는 않습니다. 저장소 연결 후 신청이 접수됩니다.');
+      return;
+    }
+    btn.disabled = true; btn.textContent = '보내는 중…';
+    fetch(SUPABASE.url.replace(/\/$/,'') + '/rest/v1/consultations', {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE.key, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify(d)
+    }).then(function(r){
+      if (!r.ok) throw new Error(r.status);
+      form.reset(); cnt.textContent = '0 / 2000';
+      say('상담 신청을 받았습니다. 남겨주신 연락처로 연락드리겠습니다.');
+    }).catch(function(){
+      say('신청이 전송되지 않았습니다. 인터넷 연결을 확인한 뒤 다시 보내거나, 아래 대표 전화로 연락해 주세요.', true);
+    }).then(function(){ btn.disabled = false; btn.textContent = '상담 신청 보내기'; });
+  });
 
   // 모션 (prefers-reduced-motion이면 전부 생략)
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
 
   var IO = 'cubic-bezier(.77,0,.18,1)', EASE = 'cubic-bezier(.2,.7,.2,1)';
@@ -344,21 +520,11 @@
     line.style.transform = 'scaleX(1)'; ul.style.transform = 'scaleX(1)';
   }, 60);
 
-  var par = document.querySelector('[data-parallax]');
-  var content = document.querySelector('[data-hero-content]');
-  window.addEventListener('scroll', function(){
-    var y = Math.min(window.scrollY, window.innerHeight);
-    par.style.transform = 'translate3d(0,'+(y*0.35)+'px,0)';
-    content.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * 0.75)));
-    content.style.transform = 'translate3d(0,'+(y*-0.15)+'px,0)';
-  }, { passive: true });
-
   var els = [].slice.call(document.querySelectorAll('[data-reveal]'));
   function show(el){ el.style.opacity = '1'; el.style.transform = 'none'; io.unobserve(el); }
   els.forEach(function(el){
     var d = el.dataset.delay || 0;
-    el.style.opacity = '0'; el.style.transform = 'translateY(32px)';
-    el.style.transition = 'opacity 1s '+EASE+' '+d+'ms, transform 1s '+EASE+' '+d+'ms';
+    el.style.cssText += ';opacity:0;transform:translateY(32px);transition:opacity 1s '+EASE+' '+d+'ms, transform 1s '+EASE+' '+d+'ms';
   });
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if (e.isIntersecting) show(e.target); });
