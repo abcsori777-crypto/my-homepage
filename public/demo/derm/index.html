@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#EDE9F5" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%2710%27 fill=%27%2346204A%27/%3E%3Cpath d=%27M6 18c3.3-3.6 6.7-3.6 10 0s6.7 3.6 10 0%27 fill=%27none%27 stroke=%27%23C9B6E4%27 stroke-width=%272.6%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M6 12c3.3-3.6 6.7-3.6 10 0s6.7 3.6 10 0%27 fill=%27none%27 stroke=%27%23F4C9D4%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 opacity=%27.8%27/%3E%3C/svg%3E" />
 <title>결 피부과의원 | 피부 고민, 어디서부터 볼지 함께 정합니다 (가상 데모)</title>
 <meta name="description" content="여드름, 아토피, 기미·잡티, 두드러기, 흉터, 탈모까지. 피부과 전문의가 진료하는 동네 피부과입니다. (포트폴리오용 가상 데모)" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -46,8 +47,12 @@
   /* 헤더 */
   header.top{position:sticky;top:0;z-index:50;background:rgba(248,246,251,.92);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
   header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--head);gap:24px}
-  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--plum);font-size:21px;letter-spacing:-.04em}
-  .logo svg{flex:none}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--plum)}
+  .lg-mark{position:relative;font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:1;padding:0 2px 9px}
+  .lg-wave{position:absolute;left:-4px;bottom:0;width:calc(100% + 8px);height:9px}
+  .lg-txt{display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line);padding-left:12px;line-height:1.1}
+  .lg-name{font-size:17px;font-weight:300;letter-spacing:.2em;margin-right:-.2em;white-space:nowrap}
+  .lg-en{font-family:'Mrs Saint Delafield',cursive;font-size:22px;color:rgba(70,32,74,.55);line-height:.9;margin-top:1px;white-space:nowrap}
   .gnb{display:flex;gap:34px;font-size:15px;font-weight:500}
   .gnb a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .2s ease}
   .gnb a:hover{border-bottom-color:currentColor}
@@ -250,8 +255,8 @@
 <header class="top light" id="top">
   <div class="wrap">
     <a href="#main" class="logo" aria-label="결 피부과의원 처음으로" translate="no">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="14" fill="#C9B6E4"/><path d="M7 11c3-2 5-2 8 0s5 2 8 0M7 16c3-2 5-2 8 0s5 2 8 0M7 21c3-2 5-2 8 0s5 2 8 0" fill="none" stroke="#46204A" stroke-width="1.6" stroke-linecap="round"/></svg>
-      결 피부과의원
+      <span class="lg-mark" aria-hidden="true">결<svg class="lg-wave" viewBox="0 0 64 12" preserveAspectRatio="none"><defs><linearGradient id="lg-g" x1="0" x2="1"><stop offset="0" stop-color="#F4C9D4"/><stop offset=".5" stop-color="#C9B6E4"/><stop offset="1" stop-color="#B9DCF0"/></linearGradient></defs><path d="M2 8c7-6 13-6 20 0s13 6 20 0 13-6 20 0" fill="none" stroke="url(#lg-g)" stroke-width="3.2" stroke-linecap="round"/></svg></span>
+      <span class="lg-txt" aria-hidden="true"><span class="lg-name">피부과의원</span><span class="lg-en">Gyeol Skin</span></span>
     </a>
     <nav class="gnb" id="gnb" aria-label="주 메뉴">
       <a href="#care">진료 안내</a><a href="#docs">의료진</a><a href="#first">처음 오시는 분</a><a href="#price">비급여 비용</a><a href="#visit">오시는 길</a>
