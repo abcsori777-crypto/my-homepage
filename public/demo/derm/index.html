@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500;600&family=Mrs+Saint+Delafield&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap" />
 <!--
   결 피부과의원 — 가상 데모 (실제 병원 아님)
   · 의료법 제56조: 치료경험담(후기), 치료 전후 사진, 최고·최초·100% 같은 표현, 효과 보장 문구를 쓰지 않는다.
@@ -19,47 +19,41 @@
 -->
 <style>
   :root{
-    --night:#24171A; --night-2:#3A2629; --ink:#2B2224; --ink-2:#5A4C4F; --ink-3:#86777A;
-    --porcelain:#FAF6F4; --blush:#F3DCD6; --rose:#E3A79F; --rose-deep:#8E3F45; --line:#E8DCD8; --ph:#FFF1C2; --plum:#46204A;
-    --serif:'Hahmlet','Pretendard',serif;
+    --night:#2D1A33; --night-2:#46204A; --ink:#2A2233; --ink-2:#5B5066; --ink-3:#8A8094;
+    --porcelain:#F8F6FB; --blush:#EEE6F5; --rose:#C9B6E4; --rose-deep:#6B3A6E; --line:#E4DEEC; --ph:#FFF1C2; --plum:#46204A;
+    --serif:'Pretendard',sans-serif;
+    --pastel:radial-gradient(60% 80% at 8% 20%, #FBE3E7 0%, rgba(251,227,231,0) 70%),radial-gradient(50% 70% at 30% 95%, #DDEFF8 0%, rgba(221,239,248,0) 70%),radial-gradient(70% 90% at 85% 30%, #E3E0F6 0%, rgba(227,224,246,0) 75%),#EDE9F5;
     --max:1240px; --head:72px; --pad:136px;
   }
   @media (max-width:767px){ :root{ --pad:80px; --head:64px; } }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth;touch-action:manipulation;scroll-padding-top:calc(var(--head) + 16px);-webkit-tap-highlight-color:rgba(227,167,159,.35)}
+  html{scroll-behavior:smooth;touch-action:manipulation;scroll-padding-top:calc(var(--head) + 16px);-webkit-tap-highlight-color:rgba(201,182,228,.4)}
   body{font-family:'Pretendard',sans-serif;color:var(--ink);background:var(--porcelain);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;font-size:17px;line-height:1.7}
   a{color:inherit}
-  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
   .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--night);color:#fff;padding:12px 18px;text-decoration:none}
   .skip:focus{top:12px}
   mark.ph{background:var(--ph);color:var(--ink);padding:0 3px;border-radius:2px}
   h1,h2,h3{text-wrap:balance}
-  h2{font-family:var(--serif);font-size:clamp(34px,4.4vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1.2}
+  h2{font-size:clamp(34px,4.4vw,56px);font-weight:800;letter-spacing:-.045em;line-height:1.2;color:var(--plum)}
   .lead{font-size:18px;color:var(--ink-2);max-width:34em;text-wrap:pretty}
   section{scroll-margin-top:calc(var(--head) + 12px)}
   .sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;margin-bottom:56px}
   .sec-head .lead{justify-self:end}
   @media (max-width:1023px){ .sec-head{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:40px} .sec-head .lead{justify-self:start} }
 
-  /* 상단 안내줄 + 헤더 */
-  .util{background:var(--night);color:#D9C9C6;font-size:14px;border-bottom:1px solid rgba(255,255,255,.08)}
-  .util .wrap{display:flex;gap:24px;justify-content:flex-end;align-items:center;min-height:38px;flex-wrap:wrap}
-  .util a{text-decoration:none}
-  @media (max-width:767px){ .util .wrap{justify-content:space-between;gap:12px;font-size:13px} .util .tel{display:none} }
-  header.top{position:sticky;top:0;z-index:50;background:var(--night);color:#F6ECEA;transition:background-color .3s ease,color .3s ease,box-shadow .3s ease}
-  header.top.light{background:rgba(250,246,244,.94);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+  /* 헤더 */
+  header.top{position:sticky;top:0;z-index:50;background:rgba(248,246,251,.92);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
   header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--head);gap:24px}
-  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.04em}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--plum);font-size:21px;letter-spacing:-.04em}
   .logo svg{flex:none}
   .gnb{display:flex;gap:34px;font-size:15px;font-weight:500}
   .gnb a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .2s ease}
   .gnb a:hover{border-bottom-color:currentColor}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:14px 26px;transition:background-color .2s ease,color .2s ease}
-  .btn-rose{background:var(--rose);color:var(--night)}
-  .btn-rose:hover{background:#ECBDB6}
-  .btn-ink{background:var(--night);color:#fff}
-  .btn-ink:hover{background:var(--night-2)}
+  .btn-ink{background:var(--plum);color:#fff}
+  .btn-ink:hover{background:#5E2C59}
   .btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
   .btn-line:hover{background:var(--ink);color:#fff}
   .menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:inherit}
@@ -72,11 +66,7 @@
   }
 
   /* 첫 화면: 파스텔 바탕 + 모델 사진 + 굵기 대비 제목 */
-  .hero{position:relative;overflow:hidden;isolation:isolate;background:
-      radial-gradient(60% 80% at 8% 20%, #FBE3E7 0%, rgba(251,227,231,0) 70%),
-      radial-gradient(50% 70% at 30% 95%, #DDEFF8 0%, rgba(221,239,248,0) 70%),
-      radial-gradient(70% 90% at 85% 30%, #E3E0F6 0%, rgba(227,224,246,0) 75%),
-      #EDE9F5}
+  .hero{position:relative;overflow:hidden;isolation:isolate;background:var(--pastel)}
   .hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:end;min-height:clamp(600px,82vh,820px)}
   .hero-copy{align-self:center;padding:72px 0}
   .script{font-family:'Mrs Saint Delafield',cursive;font-size:clamp(56px,7vw,112px);line-height:1;color:rgba(75,30,71,.42);margin:0 0 8px -6px;white-space:nowrap}
@@ -105,47 +95,13 @@
     .model-ph{inset:24px 10% 0}
   }
 
-  /* 고민 찾기: 밤색 바탕 위 피부결 + 피부 단면 */
-  .look{position:relative;background:var(--night);color:#F6ECEA;overflow:hidden;isolation:isolate}
-  .grain{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.5}
-  .look::after{content:"";position:absolute;z-index:-1;right:-10%;top:10%;width:70%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(227,167,159,.28),rgba(227,167,159,0));pointer-events:none}
-  .look .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-top:var(--pad);padding-bottom:var(--pad)}
-  .look h2{color:#F6ECEA}
-  .look .lead{margin-top:32px;color:#D9C9C6;font-size:19px;max-width:26em}
-  .finder{margin-top:40px;max-width:540px}
-  .finder label{display:block;font-size:15px;font-weight:600;margin-bottom:12px;color:#F6ECEA}
-  .search{display:flex;align-items:center;background:#FFF9F7;border-radius:999px;padding:6px 6px 6px 24px}
-  .search input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:17px;background:transparent;padding:10px 0;color:var(--ink)}
-  .search input::placeholder{color:var(--ink-3)}
-  .search:focus-within{box-shadow:0 0 0 3px rgba(227,167,159,.55)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .chip{font:inherit;font-size:15px;font-weight:500;color:#F6ECEA;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 16px;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
-  .chip:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
-
-  .anatomy{position:relative}
-  .skin{width:74%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
-  .skin .layer{transform-box:fill-box;transform-origin:center;transition:opacity .3s ease}
-  .anatomy[data-focus] .layer{opacity:.28}
-  .anatomy[data-focus="epi"] .layer[data-l="epi"],.anatomy[data-focus="der"] .layer[data-l="der"],.anatomy[data-focus="fat"] .layer[data-l="fat"]{opacity:1}
-  .layers{list-style:none;position:absolute;inset:0 0 0 76%}
-  .layers li{position:absolute;left:0;right:0;transform:translateY(-50%)}
-  .layers li:nth-child(1){top:22%} .layers li:nth-child(2){top:46%} .layers li:nth-child(3){top:78%}
-  .lay{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;font:inherit;text-align:left;color:#F6ECEA;background:none;border:0;border-top:1px solid rgba(246,236,234,.5);padding:10px 0 0;cursor:pointer}
-  .lay b{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.03em}
-  .lay span{font-size:13px;color:#C9B5B2;line-height:1.45}
-  .lay em{font-style:normal;font-size:13px;font-weight:600;color:var(--rose);margin-top:4px}
-  .lay:hover b,.lay[aria-pressed="true"] b{color:var(--rose)}
-  .lay[aria-pressed="true"]{border-top-color:var(--rose)}
-  @media (max-width:1023px){ .hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:64px;padding-bottom:72px} .anatomy{max-width:600px} }
-  @media (max-width:520px){ .skin{width:66%} .layers{inset:0 0 0 70%} .lay b{font-size:18px} .lay span{display:none} }
-
   /* 빠른 할 일 */
   .tasks{background:var(--porcelain);border-bottom:1px solid var(--line)}
   .tasks .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
   .task{display:flex;flex-direction:column;gap:6px;padding:34px 28px;text-decoration:none;border-left:1px solid var(--line);transition:background-color .2s ease}
   .task:first-child{border-left:0}
   .task:hover{background:#fff}
-  .task b{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.03em}
+  .task b{font-size:21px;font-weight:700;letter-spacing:-.03em;color:var(--plum)}
   .task span{font-size:15px;color:var(--ink-2)}
   @media (max-width:767px){ .tasks .wrap{grid-template-columns:1fr} .task,.task:first-child{border-left:0;border-top:1px solid var(--line);padding:24px 0} .task:first-child{border-top:0} }
 
@@ -155,17 +111,22 @@
   .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
   .seg button{font:inherit;font-size:15px;font-weight:600;border:0;background:transparent;color:var(--ink-2);padding:10px 18px;border-radius:999px;cursor:pointer}
   .seg button:hover{color:var(--ink)}
-  .seg button[aria-pressed="true"]{background:var(--night);color:#fff}
-  .layer-on{display:none;align-items:center;gap:10px;font-size:15px;color:var(--ink-2)}
-  .layer-on.on{display:inline-flex}
-  .layer-on b{color:var(--rose-deep)}
-  .layer-on button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);cursor:pointer;padding:0}
-  .list{border-top:1px solid var(--ink);margin-top:20px}
+  .seg button[aria-pressed="true"]{background:var(--plum);color:#fff}
+  .finder{flex:1;min-width:260px;max-width:440px}
+  .search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 20px;color:var(--ink-3)}
+  .search input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;background:transparent;padding:12px 0;color:var(--ink)}
+  .search input::placeholder{color:var(--ink-3)}
+  .search:focus-within{border-color:var(--plum);box-shadow:0 0 0 3px var(--blush)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font:inherit;font-size:14px;font-weight:500;color:var(--plum);background:var(--blush);border:1px solid transparent;border-radius:999px;padding:6px 14px;cursor:pointer;transition:border-color .2s ease}
+  .chip:hover{border-color:var(--plum)}
+  .list{border-top:1px solid var(--plum);margin-top:20px}
   .item{border-bottom:1px solid var(--line)}
   .item summary{list-style:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 32px;gap:32px;align-items:center;padding:30px 0;cursor:pointer}
   .item summary::-webkit-details-marker{display:none}
-  .item h3{font-family:var(--serif);font-size:clamp(26px,2.8vw,36px);font-weight:400;letter-spacing:-.045em;line-height:1.2;transition:color .2s ease}
+  .item h3{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.045em;color:var(--plum);line-height:1.2;transition:color .2s ease}
   .item summary:hover h3{color:var(--rose-deep)}
+  .item summary:hover .plus{border-color:var(--plum)}
   .item .meta{display:flex;gap:10px;margin-top:8px;font-size:13px;font-weight:600}
   .item .meta span{color:var(--ink-3)}
   .item .meta .kind{color:var(--rose-deep)}
@@ -190,9 +151,9 @@
   .docs{padding:var(--pad) 0;background:#fff}
   .doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
   .doc{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-  .portrait{aspect-ratio:5/4;border-radius:4px;background:linear-gradient(160deg,var(--blush),#FFF7F5 70%);display:grid;place-items:end center;overflow:hidden}
+  .portrait{aspect-ratio:5/4;border-radius:4px;background:var(--pastel);display:grid;place-items:end center;overflow:hidden}
   .portrait svg{width:44%}
-  .doc h3{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:-.04em}
+  .doc h3{font-size:28px;font-weight:800;letter-spacing:-.04em;color:var(--plum)}
   .doc .role{font-size:15px;color:var(--rose-deep);font-weight:600;margin-top:4px}
   .doc ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:0;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line)}
   .doc li{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -201,9 +162,9 @@
 
   /* 처음 오시는 분 */
   .first{padding:var(--pad) 0}
-  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
+  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--plum)}
   .steps li{counter-increment:s;padding:28px 28px 0 0;display:flex;flex-direction:column;gap:10px}
-  .steps li::before{content:counter(s);font-family:var(--serif);font-size:44px;font-weight:300;line-height:1;color:var(--rose-deep);font-variant-numeric:tabular-nums}
+  .steps li::before{content:counter(s);font-size:52px;font-weight:200;line-height:1;color:var(--plum);font-variant-numeric:tabular-nums}
   .steps b{font-size:19px}
   .steps span{font-size:15px;color:var(--ink-2)}
   .bring{margin-top:48px;padding:24px 28px;background:var(--blush);border-radius:4px;font-size:16px;color:var(--ink-2)}
@@ -215,36 +176,34 @@
   .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   table{width:100%;border-collapse:collapse;min-width:560px;font-size:16px}
   th,td{text-align:left;padding:18px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-  thead th{font-size:14px;font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--ink)}
+  thead th{font-size:14px;font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--plum)}
   td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   @media (max-width:767px){ .price table{min-width:0;font-size:15px} .price th,.price td{padding:14px 8px} .price td.num{white-space:normal} }
   .legal{margin-top:16px;font-size:14px;color:var(--ink-3)}
 
   /* 예약 */
-  .book{padding:var(--pad) 0;background:var(--rose-deep);color:#fff;position:relative;overflow:hidden;isolation:isolate}
-  .book .grain{opacity:.35}
+  .book{padding:var(--pad) 0;background:var(--pastel);color:var(--ink);position:relative;overflow:hidden;isolation:isolate}
   .book .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:start}
-  .book h2{color:#fff}
-  .book .lead{color:#F3D9D6;margin-top:20px}
-  .book .contact{margin-top:40px;display:flex;flex-direction:column;gap:6px;font-size:16px;color:#F3D9D6}
-  .book .contact b{font-family:var(--serif);font-size:32px;font-weight:500;color:#fff;letter-spacing:-.03em}
-  .form{background:var(--porcelain);color:var(--ink);border-radius:6px;padding:44px;display:flex;flex-direction:column;gap:22px;box-shadow:0 40px 80px -30px rgba(36,23,26,.6)}
+  .book .lead{color:var(--ink-2);margin-top:20px}
+  .book .contact{margin-top:40px;display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(--ink-2)}
+  .book .contact b{font-size:32px;font-weight:800;color:var(--plum);letter-spacing:-.03em}
+  .form{background:rgba(255,255,255,.82);backdrop-filter:blur(8px);color:var(--ink);border-radius:20px;padding:44px;display:flex;flex-direction:column;gap:22px;box-shadow:0 30px 70px -30px rgba(70,32,74,.35)}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .f{display:flex;flex-direction:column;gap:8px;min-width:0}
   .f > label,.f > .lab{font-size:15px;font-weight:600}
   .f small{font-weight:400;color:var(--ink-3);margin-left:4px}
   .f input,.f select,.f textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:13px 14px;width:100%;transition:border-color .2s ease}
   .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ink);outline:none}
-  .f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:2px solid var(--rose-deep);outline-offset:1px}
+  .f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:2px solid var(--plum);outline-offset:1px}
   .f textarea{min-height:110px;resize:vertical}
   .radios{display:flex;gap:10px;flex-wrap:wrap}
   .radios label{flex:1;min-width:0;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px;font-size:15px;font-weight:600;cursor:pointer}
-  .radios input{accent-color:var(--rose-deep);width:18px;height:18px}
-  .radios label:has(input:checked){border-color:var(--rose-deep);background:var(--blush)}
+  .radios input{accent-color:var(--plum);width:18px;height:18px}
+  .radios label:has(input:checked){border-color:var(--plum);background:var(--blush)}
   .err{font-size:14px;color:#B3261E}
   .f.bad input,.f.bad select,.f.bad textarea{border-color:#B3261E}
   .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);cursor:pointer;line-height:1.6}
-  .agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--rose-deep);flex:none}
+  .agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--plum);flex:none}
   .agree b{color:var(--ink);font-weight:600}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .form .btn{align-self:stretch;padding:17px}
@@ -261,20 +220,20 @@
   .hours{margin-top:36px;min-width:0}
   .hours table{min-width:0}
   .hours tr.now td,.hours tr.now th{background:var(--blush);font-weight:600}
-  .map{border-radius:4px;background:var(--blush);min-height:360px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink-2)}
+  .map{border-radius:20px;background:var(--pastel);min-height:360px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink-2)}
   .addr{margin-top:24px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
   .addr b{color:var(--ink)}
   @media (max-width:1023px){ .visit .wrap{grid-template-columns:minmax(0,1fr)} }
 
-  footer{background:var(--night);padding:56px 0 104px;font-size:14px;color:#B9A6A3}
+  footer{background:var(--night);padding:56px 0 104px;font-size:14px;color:#C7BACF}
   footer .wrap{display:flex;flex-direction:column;gap:10px}
-  footer b{color:#F6ECEA;font-family:var(--serif);font-weight:500;font-size:17px}
-  .demo-note{margin-top:12px;padding:12px 14px;border:1px dashed rgba(246,236,234,.4);border-radius:6px;align-self:flex-start}
+  footer b{color:#fff;font-weight:800;font-size:17px}
+  .demo-note{margin-top:12px;padding:12px 14px;border:1px dashed rgba(255,255,255,.35);border-radius:6px;align-self:flex-start}
 
   /* 모바일 하단 예약 바 */
   .dock{display:none}
   @media (max-width:767px){
-    .dock{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(250,246,244,.96);border-top:1px solid var(--line);transition:transform .25s ease}
+    .dock{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(248,246,251,.96);border-top:1px solid var(--line);transition:transform .25s ease}
     .dock .btn{padding:13px 10px}
     .dock.away{transform:translateY(110%)}
   }
@@ -288,24 +247,16 @@
 <body>
 <a href="#main" class="skip">본문으로 건너뛰기</a>
 
-<div class="util">
-  <div class="wrap" data-ph>
-    <span class="today" id="today">오늘 진료시간을 확인하는 중…</span>
-    <a href="#" class="tel" data-tel="[대표 전화번호]">[대표 전화번호]</a>
-    <a href="#visit">오시는 길</a>
-  </div>
-</div>
-
 <header class="top light" id="top">
   <div class="wrap">
     <a href="#main" class="logo" aria-label="결 피부과의원 처음으로" translate="no">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="14" fill="#E3A79F"/><path d="M7 11c3-2 5-2 8 0s5 2 8 0M7 16c3-2 5-2 8 0s5 2 8 0M7 21c3-2 5-2 8 0s5 2 8 0" fill="none" stroke="#24171A" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="14" fill="#C9B6E4"/><path d="M7 11c3-2 5-2 8 0s5 2 8 0M7 16c3-2 5-2 8 0s5 2 8 0M7 21c3-2 5-2 8 0s5 2 8 0" fill="none" stroke="#46204A" stroke-width="1.6" stroke-linecap="round"/></svg>
       결 피부과의원
     </a>
     <nav class="gnb" id="gnb" aria-label="주 메뉴">
       <a href="#care">진료 안내</a><a href="#docs">의료진</a><a href="#first">처음 오시는 분</a><a href="#price">비급여 비용</a><a href="#visit">오시는 길</a>
     </nav>
-    <a href="#book" class="btn btn-rose head-cta">진료 예약</a>
+    <a href="#book" class="btn btn-ink head-cta">진료 예약</a>
     <button class="menu-btn" id="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
@@ -343,64 +294,6 @@
     </div>
   </nav>
 
-  <section class="look" id="look" aria-labelledby="look-title">
-    <svg class="grain" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g id="grain-lines" fill="none" stroke="#E3A79F" stroke-width="1" stroke-opacity=".22"><path d="M-40 -71.4 L0 -60.0 L40 -48.6 L80 -38.2 L120 -29.9 L160 -24.2 L200 -21.4 L240 -21.3 L280 -23.4 L320 -26.9 L360 -30.8 L400 -34.2 L440 -36.4 L480 -37.0 L520 -35.9 L560 -33.4 L600 -30.2 L640 -26.9 L680 -24.5 L720 -23.5 L760 -24.4 L800 -27.4 L840 -32.0 L880 -37.6 L920 -43.3 L960 -48.1 L1000 -51.1 L1040 -51.5 L1080 -48.9 L1120 -43.2 L1160 -34.8 L1200 -24.6 L1240 -13.4 L1280 -2.5 L1320 7.1 L1360 14.8 L1400 20.0 L1440 22.6 L1480 23.0"/><path d="M-40 -40.9 L0 -30.3 L40 -19.0 L80 -8.1 L120 1.3 L160 8.4 L200 12.5 L240 13.6 L280 11.9 L320 8.0 L360 2.8 L400 -2.6 L440 -7.4 L480 -10.8 L520 -12.3 L560 -11.9 L600 -9.9 L640 -6.9 L680 -3.7 L720 -1.0 L760 0.5 L800 0.3 L840 -1.7 L880 -5.0 L920 -9.2 L960 -13.3 L1000 -16.4 L1040 -17.5 L1080 -16.1 L1120 -11.8 L1160 -4.6 L1200 4.9 L1240 16.0 L1280 27.6 L1320 38.5 L1360 47.8 L1400 54.8 L1440 58.9 L1480 60.3"/><path d="M-40 -9.1 L0 -0.2 L40 10.0 L80 20.5 L120 30.2 L160 38.2 L200 43.5 L240 45.8 L280 45.0 L320 41.5 L360 35.8 L400 29.2 L440 22.4 L480 16.7 L520 12.7 L560 10.8 L600 11.1 L640 13.3 L680 16.8 L720 20.7 L760 24.3 L800 26.8 L840 27.8 L880 27.2 L920 25.4 L960 22.8 L1000 20.3 L1040 18.9 L1080 19.3 L1120 22.2 L1160 27.7 L1200 35.8 L1240 45.9 L1280 57.2 L1320 68.5 L1360 78.8 L1400 87.1 L1440 92.7 L1480 95.2"/><path d="M-40 24.3 L0 30.9 L40 39.1 L80 48.2 L120 57.4 L160 65.5 L200 71.6 L240 75.1 L280 75.5 L320 72.8 L360 67.6 L400 60.6 L440 52.9 L480 45.4 L520 39.3 L560 35.3 L600 33.8 L640 34.8 L680 37.8 L720 42.4 L760 47.5 L800 52.4 L840 56.3 L880 58.8 L920 59.7 L960 59.4 L1000 58.3 L1040 57.2 L1080 57.1 L1120 58.6 L1160 62.3 L1200 68.4 L1240 76.8 L1280 86.7 L1320 97.4 L1360 107.8 L1400 116.8 L1440 123.6 L1480 127.4"/><path d="M-40 59.1 L0 63.0 L40 68.6 L80 75.6 L120 83.3 L160 90.8 L200 97.1 L240 101.4 L280 103.1 L320 101.8 L360 97.6 L400 91.2 L440 83.4 L480 75.2 L520 67.7 L560 62.0 L600 58.7 L640 58.1 L680 60.4 L720 64.9 L760 70.9 L800 77.7 L840 84.1 L880 89.5 L920 93.4 L960 95.7 L1000 96.5 L1040 96.5 L1080 96.4 L1120 96.9 L1160 98.9 L1200 102.8 L1240 108.8 L1280 116.7 L1320 125.9 L1360 135.4 L1400 144.4 L1440 151.7 L1480 156.6"/><path d="M-40 95.1 L0 96.2 L40 98.9 L80 103.1 L120 108.6 L160 114.7 L200 120.5 L240 125.2 L280 127.9 L320 128.1 L360 125.6 L400 120.5 L440 113.6 L480 105.6 L520 97.6 L560 90.8 L600 86.1 L640 84.1 L680 85.1 L720 89.0 L760 95.3 L800 103.1 L840 111.4 L880 119.4 L920 126.1 L960 131.2 L1000 134.3 L1040 135.9 L1080 136.4 L1120 136.5 L1160 137.1 L1200 138.8 L1240 142.2 L1280 147.5 L1320 154.3 L1360 162.2 L1400 170.2 L1440 177.5 L1480 183.0"/><path d="M-40 131.7 L0 130.4 L40 130.1 L80 131.3 L120 134.0 L160 138.0 L200 142.6 L240 147.0 L280 150.4 L320 152.0 L360 151.3 L400 148.2 L440 142.9 L480 136.1 L520 128.6 L560 121.6 L600 116.0 L640 112.9 L680 112.6 L720 115.5 L760 121.3 L800 129.4 L840 138.8 L880 148.6 L920 157.7 L960 165.3 L1000 171.0 L1040 174.5 L1080 176.1 L1120 176.3 L1160 176.0 L1200 176.0 L1240 176.9 L1280 179.3 L1320 183.3 L1360 188.7 L1400 195.0 L1440 201.4 L1480 206.9"/><path d="M-40 168.2 L0 165.0 L40 162.1 L80 160.3 L120 160.1 L160 161.5 L200 164.2 L240 167.7 L280 171.2 L320 173.9 L360 175.0 L400 174.1 L440 171.1 L480 166.2 L520 160.2 L560 153.9 L600 148.3 L640 144.4 L680 143.1 L720 144.8 L760 149.6 L800 157.1 L840 166.8 L880 177.5 L920 188.2 L960 198.0 L1000 205.9 L1040 211.5 L1080 214.6 L1120 215.6 L1160 215.0 L1200 213.6 L1240 212.4 L1280 212.0 L1320 213.0 L1360 215.5 L1400 219.4 L1440 224.2 L1480 229.0"/><path d="M-40 204.0 L0 199.5 L40 194.6 L80 190.3 L120 187.2 L160 185.8 L200 186.3 L240 188.3 L280 191.3 L320 194.4 L360 197.0 L400 198.3 L440 197.9 L480 195.7 L520 191.9 L560 187.2 L600 182.4 L640 178.5 L680 176.5 L720 177.0 L760 180.5 L800 186.9 L840 195.9 L880 206.7 L920 218.1 L960 229.2 L1000 238.9 L1040 246.4 L1080 251.2 L1120 253.3 L1160 253.0 L1200 251.1 L1240 248.3 L1280 245.5 L1320 243.6 L1360 243.1 L1400 244.2 L1440 246.7 L1480 250.3"/><path d="M-40 238.1 L0 233.3 L40 227.2 L80 220.9 L120 215.4 L160 211.4 L200 209.4 L240 209.5 L280 211.4 L320 214.6 L360 218.2 L400 221.4 L440 223.5 L480 224.2 L520 223.1 L560 220.8 L600 217.6 L640 214.5 L680 212.3 L720 212.0 L760 214.2 L800 219.1 L840 226.7 L880 236.6 L920 247.7 L960 259.3 L1000 270.0 L1040 278.9 L1080 285.3 L1120 288.8 L1160 289.3 L1200 287.4 L1240 283.8 L1280 279.3 L1320 274.9 L1360 271.6 L1400 269.8 L1440 269.8 L1480 271.4"/><path d="M-40 270.1 L0 265.7 L40 259.3 L80 251.9 L120 244.6 L160 238.4 L200 234.2 L240 232.2 L280 232.7 L320 235.3 L360 239.2 L400 243.8 L440 248.2 L480 251.7 L520 253.7 L560 254.1 L600 253.3 L640 251.7 L680 250.1 L720 249.4 L760 250.4 L800 253.7 L840 259.5 L880 267.6 L920 277.6 L960 288.6 L1000 299.4 L1040 309.1 L1080 316.7 L1120 321.5 L1160 323.2 L1200 321.9 L1240 318.2 L1280 312.8 L1320 306.7 L1360 301.1 L1400 296.6 L1440 294.0 L1480 293.4"/><path d="M-40 299.5 L0 296.1 L40 290.2 L80 282.7 L120 274.6 L160 267.0 L200 260.9 L240 257.0 L280 255.8 L320 257.3 L360 261.1 L400 266.4 L440 272.5 L480 278.4 L520 283.3 L560 286.8 L600 288.7 L640 289.2 L680 288.9 L720 288.4 L760 288.7 L800 290.4 L840 294.2 L880 300.2 L920 308.1 L960 317.6 L1000 327.7 L1040 337.3 L1080 345.5 L1120 351.3 L1160 354.2 L1200 354.0 L1240 350.9 L1280 345.4 L1320 338.5 L1360 331.3 L1400 324.7 L1440 319.7 L1480 316.9"/><path d="M-40 326.1 L0 324.2 L40 319.7 L80 313.0 L120 305.0 L160 296.8 L200 289.6 L240 284.2 L280 281.4 L320 281.6 L360 284.6 L400 290.0 L440 297.0 L480 304.7 L520 312.2 L560 318.5 L600 323.3 L640 326.3 L680 327.8 L720 328.2 L760 328.3 L800 328.9 L840 330.7 L880 334.2 L920 339.7 L960 346.9 L1000 355.2 L1040 363.9 L1080 371.9 L1120 378.3 L1160 382.3 L1200 383.3 L1240 381.3 L1280 376.5 L1320 369.7 L1360 361.8 L1400 354.0 L1440 347.2 L1480 342.3"/><path d="M-40 350.2 L0 350.0 L40 347.2 L80 342.1 L120 335.2 L160 327.5 L200 320.0 L240 313.7 L280 309.7 L320 308.5 L360 310.4 L400 315.3 L440 322.5 L480 331.2 L520 340.5 L560 349.3 L600 356.8 L640 362.4 L680 366.0 L720 367.8 L760 368.3 L800 368.2 L840 368.5 L880 369.7 L920 372.4 L960 376.8 L1000 382.7 L1040 389.6 L1080 396.6 L1120 402.9 L1160 407.5 L1200 409.7 L1240 409.1 L1280 405.7 L1320 399.8 L1360 392.3 L1400 384.1 L1440 376.2 L1480 369.9"/><path d="M-40 372.1 L0 373.5 L40 372.8 L80 369.8 L120 364.8 L160 358.5 L200 351.7 L240 345.4 L280 340.7 L320 338.4 L360 339.1 L400 342.9 L440 349.6 L480 358.6 L520 368.8 L560 379.3 L600 388.9 L640 397.0 L680 402.8 L720 406.3 L760 407.8 L800 407.7 L840 406.8 L880 406.1 L920 406.1 L960 407.6 L1000 410.6 L1040 415.0 L1080 420.3 L1120 425.7 L1160 430.4 L1200 433.5 L1240 434.4 L1280 432.7 L1320 428.5 L1360 422.1 L1400 414.5 L1440 406.6 L1480 399.6"/><path d="M-40 392.6 L0 395.3 L40 396.5 L80 396.0 L120 393.5 L160 389.4 L200 384.2 L240 378.7 L280 374.0 L320 371.1 L360 370.7 L400 373.3 L440 379.0 L480 387.3 L520 397.5 L560 408.8 L600 419.9 L640 429.8 L680 437.7 L720 443.1 L760 445.8 L800 446.3 L840 445.0 L880 442.8 L920 440.6 L960 439.2 L1000 439.2 L1040 440.7 L1080 443.7 L1120 447.6 L1160 451.7 L1200 455.2 L1240 457.3 L1280 457.5 L1320 455.3 L1360 451.0 L1400 444.9 L1440 437.9 L1480 431.0"/><path d="M-40 412.6 L0 416.0 L40 419.0 L80 420.8 L120 421.1 L160 419.7 L200 416.8 L240 413.1 L280 409.3 L320 406.4 L360 405.2 L400 406.6 L440 410.8 L480 417.8 L520 427.3 L560 438.3 L600 449.9 L640 460.9 L680 470.4 L720 477.5 L760 481.7 L800 483.2 L840 482.1 L880 479.2 L920 475.4 L960 471.6 L1000 468.7 L1040 467.3 L1080 467.5 L1120 469.3 L1160 472.3 L1200 475.6 L1240 478.6 L1280 480.4 L1320 480.5 L1360 478.5 L1400 474.7 L1440 469.6 L1480 463.8"/><path d="M-40 433.1 L0 436.6 L40 440.7 L80 444.6 L120 447.6 L160 449.2 L200 449.1 L240 447.8 L280 445.6 L320 443.4 L360 442.1 L400 442.5 L440 445.2 L480 450.6 L520 458.4 L560 468.3 L600 479.4 L640 490.6 L680 500.9 L720 509.3 L760 515.0 L800 517.6 L840 517.3 L880 514.4 L920 509.8 L960 504.3 L1000 499.1 L1040 494.9 L1080 492.4 L1120 491.8 L1160 493.0 L1200 495.6 L1240 498.9 L1280 501.9 L1320 504.1 L1360 504.8 L1400 503.7 L1440 501.0 L1480 497.2"/><path d="M-40 454.8 L0 457.9 L40 462.5 L80 468.0 L120 473.3 L160 477.7 L200 480.8 L240 482.2 L280 482.3 L320 481.6 L360 480.7 L400 480.6 L440 482.0 L480 485.5 L520 491.3 L560 499.3 L600 508.9 L640 519.4 L680 529.6 L720 538.6 L760 545.3 L800 549.2 L840 550.0 L880 547.8 L920 543.1 L960 536.8 L1000 530.0 L1040 523.6 L1080 518.6 L1120 515.6 L1160 514.8 L1200 516.2 L1240 519.1 L1280 522.9 L1320 526.7 L1360 529.8 L1400 531.6 L1440 531.9 L1480 530.6"/><path d="M-40 478.6 L0 480.8 L40 485.4 L80 491.6 L120 498.7 L160 505.5 L200 511.5 L240 515.9 L280 518.7 L320 519.9 L360 520.2 L400 520.1 L440 520.6 L480 522.3 L520 525.9 L560 531.5 L600 538.9 L640 547.7 L680 556.9 L720 565.7 L760 573.0 L800 577.9 L840 579.8 L880 578.7 L920 574.7 L960 568.5 L1000 561.0 L1040 553.3 L1080 546.4 L1120 541.2 L1160 538.4 L1200 538.1 L1240 540.2 L1280 544.1 L1320 549.1 L1360 554.2 L1400 558.7 L1440 561.9 L1480 563.6"/><path d="M-40 505.1 L0 506.0 L40 509.9 L80 516.3 L120 524.3 L160 533.0 L200 541.3 L240 548.6 L280 554.1 L320 557.7 L360 559.5 L400 560.1 L440 560.2 L480 560.6 L520 562.0 L560 565.0 L600 569.7 L640 576.1 L680 583.5 L720 591.2 L760 598.2 L800 603.7 L840 606.7 L880 607.0 L920 604.2 L960 598.9 L1000 591.7 L1040 583.5 L1080 575.5 L1120 568.8 L1160 564.2 L1200 562.2 L1240 563.1 L1280 566.5 L1320 571.9 L1360 578.4 L1400 585.1 L1440 591.1 L1480 595.8"/><path d="M-40 534.4 L0 534.1 L40 536.9 L80 542.7 L120 550.9 L160 560.5 L200 570.6 L240 580.1 L280 588.1 L320 594.1 L360 597.9 L400 599.7 L440 600.0 L480 599.6 L520 599.2 L560 599.7 L600 601.5 L640 605.0 L680 609.9 L720 615.7 L760 621.8 L800 627.2 L840 631.0 L880 632.5 L920 631.4 L960 627.6 L1000 621.5 L1040 613.9 L1080 605.8 L1120 598.2 L1160 592.3 L1200 588.9 L1240 588.4 L1280 590.9 L1320 596.0 L1360 603.1 L1400 611.3 L1440 619.6 L1480 627.1"/><path d="M-40 566.5 L0 565.1 L40 566.8 L80 571.5 L120 579.1 L160 588.7 L200 599.6 L240 610.6 L280 620.6 L320 628.8 L360 634.6 L400 638.0 L440 639.0 L480 638.3 L520 636.8 L560 635.1 L600 634.3 L640 634.7 L680 636.6 L720 640.0 L760 644.4 L800 649.0 L840 653.0 L880 655.6 L920 656.1 L960 654.2 L1000 650.0 L1040 643.9 L1080 636.6 L1120 629.2 L1160 622.8 L1200 618.3 L1240 616.5 L1280 617.8 L1320 622.2 L1360 629.2 L1400 638.1 L1440 647.8 L1480 657.4"/><path d="M-40 601.0 L0 599.1 L40 599.6 L80 603.0 L120 609.3 L160 618.2 L200 628.9 L240 640.4 L280 651.6 L320 661.5 L360 669.2 L400 674.1 L440 676.4 L480 676.1 L520 674.0 L560 670.8 L600 667.7 L640 665.3 L680 664.2 L720 664.8 L760 666.9 L800 670.1 L840 673.7 L880 676.8 L920 678.8 L960 679.0 L1000 677.0 L1040 673.1 L1080 667.6 L1120 661.3 L1160 655.2 L1200 650.3 L1240 647.6 L1280 647.7 L1320 650.9 L1360 657.2 L1400 665.8 L1440 676.1 L1480 687.0"/><path d="M-40 637.4 L0 635.4 L40 635.1 L80 637.1 L120 641.9 L160 649.3 L200 659.0 L240 670.0 L280 681.5 L320 692.3 L360 701.3 L400 707.8 L440 711.3 L480 711.9 L520 709.9 L560 706.1 L600 701.3 L640 696.6 L680 692.7 L720 690.4 L760 690.0 L800 691.3 L840 693.8 L880 697.0 L920 700.0 L960 702.0 L1000 702.5 L1040 701.2 L1080 698.2 L1120 693.8 L1160 689.0 L1200 684.5 L1240 681.4 L1280 680.6 L1320 682.5 L1360 687.5 L1400 695.3 L1440 705.2 L1480 716.4"/><path d="M-40 674.8 L0 673.4 L40 672.8 L80 673.8 L120 676.8 L160 682.4 L200 690.2 L240 699.9 L280 710.7 L320 721.4 L360 731.1 L400 738.7 L440 743.5 L480 745.3 L520 744.0 L560 740.2 L600 734.6 L640 728.3 L680 722.2 L720 717.4 L760 714.3 L800 713.4 L840 714.4 L880 717.0 L920 720.5 L960 724.0 L1000 726.8 L1040 728.2 L1080 728.0 L1120 726.3 L1160 723.5 L1200 720.2 L1240 717.5 L1280 716.1 L1320 716.9 L1360 720.4 L1400 726.7 L1440 735.5 L1480 746.1"/><path d="M-40 712.4 L0 712.4 L40 712.1 L80 712.3 L120 713.9 L160 717.3 L200 722.9 L240 730.5 L280 739.6 L320 749.4 L360 758.8 L400 766.9 L440 772.8 L480 775.7 L520 775.5 L560 772.4 L600 766.9 L640 759.9 L680 752.4 L720 745.6 L760 740.3 L800 737.1 L840 736.4 L880 737.9 L920 741.2 L960 745.6 L1000 750.2 L1040 754.2 L1080 757.0 L1120 758.3 L1160 758.0 L1200 756.7 L1240 755.0 L1280 753.8 L1320 753.8 L1360 755.9 L1400 760.4 L1440 767.4 L1480 776.5"/><path d="M-40 749.5 L0 751.3 L40 751.9 L80 752.1 L120 752.5 L160 754.0 L200 757.2 L240 762.1 L280 768.9 L320 776.8 L360 785.1 L400 792.9 L440 799.2 L480 803.2 L520 804.3 L560 802.4 L600 797.7 L640 790.9 L680 783.0 L720 774.9 L760 767.9 L800 762.9 L840 760.3 L880 760.4 L920 763.1 L960 767.7 L1000 773.5 L1040 779.6 L1080 785.1 L1120 789.4 L1160 792.1 L1200 793.3 L1240 793.3 L1280 792.8 L1320 792.6 L1360 793.5 L1400 796.2 L1440 801.0 L1480 808.0"/><path d="M-40 785.5 L0 789.4 L40 791.4 L80 792.0 L120 791.9 L160 791.9 L200 792.7 L240 794.9 L280 798.8 L320 804.1 L360 810.6 L400 817.3 L440 823.4 L480 827.9 L520 830.2 L560 829.7 L600 826.5 L640 820.8 L680 813.3 L720 805.1 L760 797.3 L800 790.8 L840 786.6 L880 785.3 L920 786.9 L960 791.1 L1000 797.5 L1040 804.9 L1080 812.6 L1120 819.6 L1160 825.3 L1200 829.2 L1240 831.4 L1280 832.3 L1320 832.4 L1360 832.7 L1400 833.8 L1440 836.4 L1480 840.9"/><path d="M-40 819.8 L0 826.0 L40 829.7 L80 831.3 L120 831.2 L160 830.2 L200 829.0 L240 828.6 L280 829.5 L320 832.0 L360 835.8 L400 840.7 L440 845.8 L480 850.4 L520 853.5 L560 854.6 L600 853.1 L640 849.1 L680 843.1 L720 835.7 L760 827.9 L800 820.9 L840 815.6 L880 812.9 L920 813.2 L960 816.6 L1000 822.7 L1040 830.8 L1080 840.0 L1120 849.1 L1160 857.4 L1200 864.0 L1240 868.6 L1280 871.3 L1320 872.4 L1360 872.5 L1400 872.5 L1440 873.1 L1480 875.0"/><path d="M-40 852.4 L0 860.5 L40 866.1 L80 869.0 L120 869.5 L160 868.1 L200 865.7 L240 863.1 L280 861.2 L320 860.6 L360 861.5 L400 864.0 L440 867.5 L480 871.5 L520 874.9 L560 877.2 L600 877.6 L640 875.7 L680 871.8 L720 866.0 L760 859.3 L800 852.6 L840 847.0 L880 843.4 L920 842.5 L960 844.8 L1000 850.1 L1040 858.0 L1080 867.7 L1120 878.1 L1160 888.3 L1200 897.3 L1240 904.3 L1280 909.0 L1320 911.5 L1360 912.1 L1400 911.5 L1440 910.6 L1480 910.1"/><path d="M-40 883.2 L0 892.8 L40 900.1 L80 904.4 L120 905.9 L160 904.8 L200 901.8 L240 897.7 L280 893.5 L320 890.1 L360 888.1 L400 887.9 L440 889.3 L480 891.9 L520 895.2 L560 898.2 L600 900.3 L640 900.7 L680 899.2 L720 895.9 L760 891.1 L800 885.6 L840 880.5 L880 876.5 L920 874.8 L960 875.8 L1000 879.9 L1040 886.9 L1080 896.3 L1120 907.2 L1160 918.5 L1200 929.1 L1240 938.1 L1280 944.8 L1320 948.9 L1360 950.5 L1400 950.0 L1440 948.2 L1480 945.9"/><path d="M-40 912.7 L0 923.0 L40 931.4 L80 937.2 L120 939.9 L160 939.5 L200 936.6 L240 931.8 L280 926.1 L320 920.4 L360 915.8 L400 912.8 L440 911.8 L480 912.8 L520 915.2 L560 918.4 L600 921.7 L640 924.2 L680 925.3 L720 924.8 L760 922.6 L800 919.2 L840 915.3 L880 911.9 L920 909.7 L960 909.8 L1000 912.5 L1040 918.1 L1080 926.4 L1120 936.7 L1160 948.1 L1200 959.6 L1240 970.0 L1280 978.4 L1320 984.1 L1360 987.0 L1400 987.1 L1440 985.0 L1480 981.6"/><path d="M-40 941.3 L0 951.3 L40 960.2 L80 967.0 L120 970.9 L160 971.7 L200 969.5 L240 964.8 L280 958.4 L320 951.3 L360 944.6 L400 939.2 L440 935.9 L480 934.8 L520 935.9 L560 938.8 L600 942.7 L640 946.9 L680 950.4 L720 952.7 L760 953.5 L800 952.8 L840 951.0 L880 948.7 L920 946.8 L960 946.3 L1000 947.7 L1040 951.7 L1080 958.3 L1120 967.3 L1160 977.8 L1200 989.1 L1240 1000.0 L1280 1009.5 L1320 1016.6 L1360 1020.8 L1400 1022.0 L1440 1020.3 L1480 1016.5"/></g></svg>
-    <div class="wrap">
-      <div>
-        <h2 id="look-title">어떤 고민으로<br />오시나요?</h2>
-        <div class="finder" role="search">
-          <label for="q">고민을 적거나, 그림에서 피부 층을 골라 보세요</label>
-          <div class="search">
-            <input id="q" type="search" placeholder="예: 여드름, 가려움, 기미…" autocomplete="off" spellcheck="false" />
-            <a href="#care" class="btn btn-ink" id="q-go">찾기</a>
-          </div>
-          <div class="chips" id="chips" aria-label="자주 찾는 고민"></div>
-        </div>
-      
-      </div>
-
-      <div class="anatomy" id="anatomy">
-        <svg class="skin" viewBox="0 0 380 440" role="img" aria-labelledby="skin-t skin-d">
-          <title id="skin-t">피부 단면 그림</title>
-          <desc id="skin-d">피부는 바깥부터 표피, 진피, 피하지방 세 층으로 이루어져 있습니다.</desc>
-          <defs><clipPath id="clip"><rect x="0" y="40" width="380" height="380" rx="190" ry="40"/></clipPath></defs>
-          <g clip-path="url(#clip)">
-            <g class="layer" data-l="fat" data-layer="3">
-              <rect x="0" y="262" width="380" height="160" fill="#F3DCD6"/>
-              <g fill="#FFF9F7" stroke="#E3A79F" stroke-width="2">
-                <circle cx="40" cy="310" r="30"/><circle cx="104" cy="300" r="26"/><circle cx="166" cy="318" r="32"/><circle cx="232" cy="302" r="27"/><circle cx="298" cy="316" r="31"/><circle cx="356" cy="300" r="25"/>
-                <circle cx="70" cy="378" r="30"/><circle cx="140" cy="384" r="28"/><circle cx="206" cy="376" r="30"/><circle cx="272" cy="386" r="28"/><circle cx="340" cy="376" r="30"/>
-              </g>
-            </g>
-            <g class="layer" data-l="der" data-layer="2">
-              <rect x="0" y="120" width="380" height="146" fill="#FAEBE7"/>
-              <g fill="none" stroke="#E3A79F" stroke-width="1.6" stroke-linecap="round">
-                <path d="M10 160c40-12 70 14 110 2s70-16 110-2 80 12 140-4"/>
-                <path d="M10 196c50-14 80 12 120 0s76-14 120 0 70 10 130-4"/>
-                <path d="M10 232c44-10 76 12 116 2s70-14 116 0 80 10 138-6"/>
-              </g>
-              <path d="M118 122c-6 40 4 70 0 108" stroke="#8E3F45" stroke-width="2" fill="none" opacity=".55"/>
-              <ellipse cx="118" cy="232" rx="14" ry="9" fill="#E3A79F"/>
-              <path d="M286 122c4 36-6 62 2 100" stroke="#8E3F45" stroke-width="2" fill="none" opacity=".55"/>
-              <ellipse cx="288" cy="224" rx="13" ry="8" fill="#E3A79F"/>
-            </g>
-            <g class="layer" data-l="epi" data-layer="1">
-              <path d="M0 84c30-8 52 6 82 0s50-10 80-2 52 8 82 0 54-10 84-2 36 6 52 2V124H0z" fill="#FFF9F7"/>
-              <path d="M0 108c30-6 52 4 82-2s50-8 80 0 52 6 82-2 54-8 84 0 36 4 52 0V126H0z" fill="#F3DCD6"/>
-              <path d="M0 84c30-8 52 6 82 0s50-10 80-2 52 8 82 0 54-10 84-2 36 6 52 2" fill="none" stroke="#8E3F45" stroke-width="1.6"/>
-              <path d="M118 84c-2-20 2-34-4-46M286 82c4-18 0-30 6-42" stroke="#E3A79F" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-            </g>
-          </g>
-        </svg>
-        <ul class="layers" aria-label="피부 층별로 진료 보기">
-          <li><button type="button" class="lay" data-l="epi" aria-pressed="false"><b>표피</b><span>여드름 · 색소 · 사마귀</span><em></em></button></li>
-          <li><button type="button" class="lay" data-l="der" aria-pressed="false"><b>진피</b><span>흉터 · 탄력 · 모공</span><em></em></button></li>
-          <li><button type="button" class="lay" data-l="fat" aria-pressed="false"><b>피하지방</b><span>만져지는 혹</span><em></em></button></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section class="care" id="care" aria-labelledby="care-title">
     <div class="wrap">
       <div class="sec-head">
@@ -413,8 +306,15 @@
           <button type="button" data-kind="ins" aria-pressed="false">피부질환 진료</button>
           <button type="button" data-kind="aes" aria-pressed="false">피부미용 시술</button>
         </div>
-        <p class="layer-on" id="layer-on" aria-live="polite"><span><b id="layer-name"></b> 층 진료만 보는 중</span><button type="button" id="layer-clear">모든 층 보기</button></p>
+        <div class="finder" role="search">
+          <label for="q" class="hp">진료 항목 찾기</label>
+          <div class="search">
+            <input id="q" type="search" placeholder="고민으로 찾기 — 여드름, 가려움, 기미…" autocomplete="off" spellcheck="false" />
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+        </div>
       </div>
+      <div class="chips" id="chips" aria-label="자주 찾는 고민"></div>
       <div class="list" id="list"></div>
       <p class="empty" id="empty" aria-live="polite"></p>
     </div>
@@ -454,7 +354,6 @@
   </section>
 
   <section class="book" id="book" aria-labelledby="book-title">
-    <svg class="grain" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#grain-lines" stroke="#F3DCD6"/></svg>
     <div class="wrap">
       <div>
         <h2 id="book-title">진료 예약</h2>
@@ -548,8 +447,7 @@
   // key에는 publishable 키(sb_publishable_…)만. secret/service_role 키 금지.
   var SUPABASE = { url: '[SUPABASE_URL]', key: '[SUPABASE_PUBLISHABLE_KEY]' };
 
-  // 진료 항목: [이름, 종류(ins=피부질환 진료, aes=피부미용 시술), 검색어, 한 줄 설명, 자세한 설명, 주로 보는 층(epi 표피 / der 진피 / fat 피하지방)]
-  var LAYER = { epi:'표피', der:'진피', fat:'피하지방' };
+  // 진료 항목: [이름, 종류(ins=피부질환 진료, aes=피부미용 시술), 검색어, 한 줄 설명, 자세한 설명, 주로 보는 층(참고용)]
   var CARE = [
     ['여드름','ins','여드름 뾰루지 트러블 블랙헤드 화이트헤드 좁쌀','염증의 정도와 원인을 보고 약물·압출·처치를 정합니다.','바르는 약과 먹는 약, 압출, 염증 주사 등에서 상태에 맞는 방법을 고릅니다. 여드름 흉터가 함께 있다면 흉터 진료 일정도 같이 상의합니다.','epi'],
     ['아토피 피부염','ins','아토피 가려움 건조 습진 아이 소아','가려움과 건조를 줄이는 관리 계획을 함께 세웁니다.','피부 장벽 관리, 바르는 약, 먹는 약을 증상 정도에 맞춰 조절합니다. 아이와 어른 모두 진료하며, 집에서 하는 보습 방법도 안내합니다.','epi'],
@@ -583,7 +481,7 @@
 
   // 진료 안내 목록
   $('list').innerHTML = CARE.map(function(c, i){
-    return '<details class="item" data-kind="'+c[1]+'" data-i="'+i+'"><summary><div><h3>'+c[0]+'</h3><p class="meta"><span class="kind">'+(c[1]==='ins'?'피부질환 진료':'피부미용 시술')+'</span><span>'+LAYER[c[5]]+'</span></p></div>' +
+    return '<details class="item" data-kind="'+c[1]+'" data-i="'+i+'"><summary><div><h3>'+c[0]+'</h3><p class="meta"><span class="kind">'+(c[1]==='ins'?'피부질환 진료':'피부미용 시술')+'</span></p></div>' +
       '<p class="one">'+c[3]+'</p><span class="plus" aria-hidden="true"></span></summary>' +
       '<div class="body"><div><p>'+c[4]+'</p>' + (c[1]==='aes' ? '<p class="note">시술 효과와 회복 기간은 개인에 따라 다르며, 붓기·붉어짐 등 부작용이 생길 수 있습니다. 비용은 아래 비급여 진료비용을 참고하세요.</p>' : '') +
       '<a class="go" href="#book" data-pick="'+c[0]+'">이 고민으로 예약하기</a></div></div></details>';
@@ -602,7 +500,7 @@
   }).join('');
   var th = HOURS[d0], todayTxt = th ? '오늘('+DAY[d0]+') '+th[0]+' – '+th[1]+' 진료' : '오늘('+DAY[d0]+')은 휴진입니다';
   if (!HOURS_CONFIRMED) todayTxt = '['+todayTxt+']';
-  $('today').textContent = todayTxt; $('task-today').textContent = todayTxt;
+  $('task-today').textContent = todayTxt;
   $('b-concern').innerHTML = '<option value="">잘 모르겠어요</option>' + CARE.map(function(c){ return '<option>'+c[0]+'</option>'; }).join('');
   var dateIn = $('b-date'), iso = function(dt){ return new Date(dt.getTime() - dt.getTimezoneOffset()*60000).toISOString().slice(0,10); };
   dateIn.min = iso(now);
@@ -628,12 +526,12 @@
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && head.classList.contains('open')){ setMenu(false); mb.focus(); } });
 
   // 고민 찾기 + 종류 필터
-  var items = [].slice.call(document.querySelectorAll('.item')), kind = 'all', layer = '', q = $('q');
+  var items = [].slice.call(document.querySelectorAll('.item')), kind = 'all', q = $('q');
   function filter(){
     var term = q.value.trim().replace(/\s+/g,''), shown = 0;
     items.forEach(function(el){
       var c = CARE[+el.dataset.i];
-      var ok = (kind === 'all' || c[1] === kind) && (!layer || c[5] === layer) && (!term || (c[0]+c[2]).replace(/\s+/g,'').indexOf(term) > -1);
+      var ok = (kind === 'all' || c[1] === kind) && (!term || (c[0]+c[2]).replace(/\s+/g,'').indexOf(term) > -1);
       el.hidden = !ok; if (ok) shown++;
     });
     var em = $('empty');
@@ -641,15 +539,14 @@
     var u = new URL(location.href);
     if (term) u.searchParams.set('q', q.value.trim()); else u.searchParams.delete('q');
     if (kind !== 'all') u.searchParams.set('kind', kind); else u.searchParams.delete('kind');
-    if (layer) u.searchParams.set('layer', layer); else u.searchParams.delete('layer');
     history.replaceState(null, '', u.pathname + u.search + u.hash);
     em.textContent = shown ? '' : '“'+q.value.trim()+'”에 맞는 항목이 목록에 없습니다. 다른 말로 찾아보시거나, 예약할 때 전달할 내용에 적어 주세요. 진찰 후 안내해 드립니다.';
   }
   q.addEventListener('input', filter);
-  q.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); $('q-go').click(); } });
+  q.addEventListener('keydown', function(e){ if (e.key === 'Enter') e.preventDefault(); });
   $('chips').addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if (!b) return;
-    q.value = b.textContent; filter(); $('care').scrollIntoView();
+    q.value = b.textContent; filter();
   });
   document.querySelector('.seg').addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
@@ -657,33 +554,11 @@
     this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
     filter();
   });
-  // 피부 층으로 보기: 단면 그림 옆 버튼 → 그 층 진료만 남김
-  var anat = $('anatomy'), lays = [].slice.call(document.querySelectorAll('.lay'));
-  lays.forEach(function(b){
-    var n = CARE.filter(function(c){ return c[5] === b.dataset.l; }).length;
-    b.querySelector('em').textContent = '진료 ' + n + '가지 보기';
-  });
-  function setLayer(l){
-    layer = l;
-    if (l) anat.dataset.focus = l; else delete anat.dataset.focus;
-    lays.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
-    $('layer-name').textContent = l ? LAYER[l] : '';
-    $('layer-on').classList.toggle('on', !!l);
-    filter();
-  }
-  anat.addEventListener('click', function(e){
-    var b = e.target.closest('.lay'); if (!b) return;
-    var l = b.dataset.l === layer ? '' : b.dataset.l;
-    setLayer(l);
-    if (l) $('care').scrollIntoView();
-  });
-  $('layer-clear').addEventListener('click', function(){ setLayer(''); });
-
-  // 주소에 남은 검색어·종류·층 복원 (?q=여드름&kind=ins&layer=epi)
+  // 주소에 남은 검색어·종류 복원 (?q=여드름&kind=ins)
   var sp = new URLSearchParams(location.search), k0 = sp.get('kind');
   if (sp.get('q')) q.value = sp.get('q');
   if (k0 === 'ins' || k0 === 'aes'){ kind = k0; document.querySelectorAll('.seg button').forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset.kind === k0)); }); }
-  if (LAYER[sp.get('layer')]) setLayer(sp.get('layer')); else if (sp.get('q') || k0) filter();
+  if (sp.get('q') || k0) filter();
   $('list').addEventListener('click', function(e){ var a = e.target.closest('[data-pick]'); if (a) $('b-concern').value = a.dataset.pick; });
 
   // 모바일 하단 바: 예약 폼이 보이면 숨김
@@ -733,14 +608,6 @@
     }).then(function(){ btn.disabled = false; btn.textContent = '예약 요청 보내기'; });
   });
 
-  // 히어로: 피부 층이 한 번 자리 잡는 움직임 (모션 줄이기 설정이면 생략)
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!document.querySelector('.skin').animate) return;
-  document.querySelectorAll('.skin .layer').forEach(function(g){
-    var i = +g.dataset.layer;
-    g.animate([{ transform:'translateY('+(18*i)+'px)', opacity:0 }, { transform:'none', opacity:1 }],
-      { duration: 900, delay: 150 + (3 - i) * 160, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-  });
 })();
 </script>
 </body>
