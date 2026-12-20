@@ -78,14 +78,14 @@
   .hero h1{color:var(--plum);line-height:1.12;font-size:clamp(50px,6.6vw,96px)}
   .hero h1 span{display:block}
   .hero h1 .b{font-weight:800;letter-spacing:-.045em}
-  .hero h1 .t{font-weight:200;letter-spacing:.32em;margin-right:-.32em}
+  .hero h1 .t{font-weight:200;letter-spacing:.22em;margin-right:-.22em;white-space:nowrap}
   .hero-sub{margin-top:28px;font-size:18px;color:#5B4A62;max-width:22em}
   .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
   .pill{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:500;text-decoration:none;color:var(--plum);border:1.5px solid var(--plum);border-radius:999px;padding:12px 30px;transition:background-color .2s ease,color .2s ease}
   .pill:hover,.pill-fill{background:var(--plum);color:#fff}
   .pill-fill:hover{background:#5E2C59}
   .model{position:relative;align-self:end;height:100%;min-height:520px;margin-right:-28px}
-  .model img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+  .model img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 20%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
   .model-ph{display:none;position:absolute;inset:40px 0 0 12%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.15));place-items:end center;padding:0 24px 64px;text-align:center;font-size:14px;color:var(--ink-2)}
   .model-ph svg{position:absolute;bottom:0;left:50%;width:62%;transform:translateX(-50%)}
   .model-ph span{position:relative;max-width:20em}
@@ -281,7 +281,7 @@
         </div>
       </div>
       <figure class="model" id="model">
-        <img src="hero-model.webp" alt="" width="900" height="1100" fetchpriority="high" decoding="async" />
+        <img src="hero-model.webp" alt="" width="846" height="515" fetchpriority="high" decoding="async" />
         <div class="model-ph" data-ph aria-hidden="true">
           <svg viewBox="0 0 300 380"><circle cx="150" cy="130" r="70" fill="#fff" fill-opacity=".7"/><path d="M30 380c6-90 54-140 120-140s114 50 120 140z" fill="#fff" fill-opacity=".7"/></svg>
           <span>[메인 모델 사진 — AI로 만든 이미지 파일 hero-model.webp를 이 폴더에 넣으면 표시됩니다]</span>
